@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://karishka-sr.github.io/oldandroid/launcher.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Старый Лаунчер — APK">
-<meta property="og:description" content="Лаунчер в стиле первых Android (2008–2010): 5 экранов, аналоговые часы, док и меню приложений.">
+<meta property="og:description" content="Лаунчер по исходникам AOSP Android 1.6: 3 экрана, оригинальная ручка меню и карбоновый ящик.">
 <meta property="og:url" content="https://karishka-sr.github.io/oldandroid/launcher.html">
 <meta property="og:image" content="https://karishka-sr.github.io/oldandroid/launcher-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -65,60 +65,72 @@
       <img src="oldlauncher-icon.png" alt="Иконка">
       <div>
         <h1>Старый Лаунчер</h1>
-        <div class="sub">лаунчер в стиле первых Android · версия 1.0</div>
+        <div class="sub">по исходникам AOSP Android 1.6 · версия 2.0</div>
       </div>
     </div>
 
     <div class="card">
-      <a class="btn" href="oldlauncher-1.0.apk" download>
+      <a class="btn" href="oldlauncher-2.0.apk" download>
         Скачать лаунчер
-        <small>oldlauncher-1.0.apk · 40 КБ · подписано</small>
+        <small>oldlauncher-2.0.apk · 45 КБ · подписано</small>
       </a>
-      <div class="hash">SHA-256: 31e958afadd9d2ca26506587eb9dbf3743c18737adb8be6184e61a353e3498fb</div>
+      <div class="hash">SHA-256: cd4f24ab40449cb3ffa6e22b29c762315dbfe2cec3bb1257b3ddcac8b900ce91</div>
     </div>
 
     <div class="card">
-      <img class="preview" src="launcher-preview.png" alt="Макет интерфейса лаунчера">
-      <div class="preview-hint">Макет интерфейса. На телефоне будут ваши настоящие иконки и обои.</div>
+      <img class="preview" src="launcher-preview.png" alt="Домашний экран">
+      <div class="preview-hint">Домашний экран: 3 страницы, часы и ручка меню.</div>
+      <img class="preview" src="launcher-drawer.png" alt="Меню приложений" style="margin-top:12px;">
+      <div class="preview-hint">Меню приложений: карбоновая текстура из AOSP 1.6.</div>
+      <div class="preview-hint">Это макеты. На телефоне будут ваши иконки и обои.</div>
+    </div>
+
+    <h2>Что взято из оригинала</h2>
+    <div class="card">
+      <ul>
+        <li>Самый старый опубликованный исходник — <b>AOSP Launcher, Android 1.6 (Donut)</b>, тег <span class="mono">android-1.6_r1</span>. Исходники 1.0/1.5 в AOSP не выложены.</li>
+        <li>Оттуда: <b>3 рабочих экрана</b>, <b>нижняя ручка меню</b> (<span class="mono">tray_handle_*</span>), стрелки <span class="mono">ic_tray_expand/collapse</span>, <b>карбоновая текстура</b> ящика, сетка в 4 колонки и стиль подписей <span class="mono">WorkspaceIcon</span>.</li>
+        <li>Ресурсы AOSP используются по лицензии Apache 2.0.</li>
+      </ul>
     </div>
 
     <h2>Что умеет</h2>
     <div class="card">
       <ul>
-        <li><b>5 домашних экранов</b> с точками страниц — как в первых Android.</li>
-        <li><b>Аналоговые часы</b> и дата на главном экране.</li>
-        <li><b>Строка поиска</b> — открывает Google в браузере.</li>
-        <li><b>Док</b>: Телефон, Контакты, Меню, СМС, Браузер.</li>
-        <li><b>Меню приложений</b> — выезжает снизу, сетка в 4 колонки.</li>
+        <li><b>3 домашних экрана</b>, свайп влево/вправо.</li>
+        <li><b>Оригинальная ручка меню</b> внизу: нажатие открывает/закрывает ящик.</li>
+        <li><b>Меню приложений</b> с карбоновой текстурой, 4 колонки.</li>
+        <li><b>Аналоговые часы MALMO</b> и поиск Google на первом экране.</li>
         <li><b>Долгое нажатие</b> на приложение: «Открыть», «Информация», «Удалить».</li>
-        <li><b>Настройки</b> — шестерёнка вверху или долгое нажатие на часы.</li>
+        <li><b>Настройки</b> — долгое нажатие на часы или ручку; там же «Сделать основным».</li>
+        <li>Выбор основным лаунчером (HOME).</li>
       </ul>
     </div>
 
     <h2>Как сделать основным</h2>
     <div class="card">
       <ol>
-        <li>Установите <b>oldlauncher-1.0.apk</b>.</li>
-        <li>Нажмите кнопку <b>Home</b> (или проведите вверх). Android предложит выбрать лаунчер.</li>
-        <li>Выберите <b>«Старый Лаунчер»</b> и нажмите <b>«Всегда»</b>.</li>
-        <li>Если окно не появилось: откройте «Старый Лаунчер» → шестерёнка → <b>«Сделать основным»</b>.</li>
+        <li>Установите <b>oldlauncher-2.0.apk</b> (обновит v1.0, пакет тот же).</li>
+        <li>Нажмите <b>Home</b>; выберите <b>«Старый Лаунчер»</b> → <b>«Всегда»</b>.</li>
+        <li>Если окно не появилось: откройте приложение → долгое нажатие на часы или ручку → <b>«Сделать основным»</b>.</li>
+        <li>Свайпайте влево/вправо между 3 экранами; ручка внизу открывает меню приложений.</li>
       </ol>
-      <p class="note-inline">На Xiaomi/HyperOS: Настройки → Приложения → Приложения по умолчанию → Главный экран → «Старый Лаунчер». На чистых Android: Настройки → Приложения → Приложения по умолчанию → Главный экран.</p>
+      <p class="note-inline">Xiaomi/HyperOS: Настройки → Приложения → Приложения по умолчанию → Главный экран → «Старый Лаунчер». Чистый Android: Настройки → Приложения → Приложения по умолчанию → Главный экран.</p>
     </div>
 
     <h2>Данные файла</h2>
     <div class="card kv">
       <div>Пакет</div><div class="mono">com.oldandroid.launcher</div>
-      <div>Версия</div><div class="mono">1.0 (versionCode 1)</div>
+      <div>Версия</div><div class="mono">2.0 (versionCode 2)</div>
       <div>minSdkVersion</div><div class="mono">21 (Android 5.0)</div>
       <div>targetSdkVersion</div><div class="mono">34 (Android 14)</div>
       <div>Подпись</div><div class="mono">v1 + v2 + v3</div>
-      <div>Размер</div><div class="mono">41 461 байт</div>
+      <div>Размер</div><div class="mono">46 190 байт</div>
       <div>Разрешения</div><div class="mono">нет</div>
     </div>
 
     <div class="note">
-      Это отдельное приложение: оно устанавливается рядом со «Старым Андроидом» и не заменяет его.
+      Это отдельное приложение: устанавливается рядом со «Старым Андроидом» и не заменяет его. Версия 2.0 ставится поверх 1.0.
       <a class="file" href="./">← Вернуться к «Старому Андроиду»</a>
     </div>
   </div>
