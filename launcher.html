@@ -9,12 +9,12 @@
 <link rel="icon" href="icon-192.png">
 <link rel="canonical" href="https://karishka-sr.github.io/oldandroid/launcher.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Старый Лаунчер — APK">
-<meta property="og:description" content="Лаунчер по исходникам AOSP Android 1.6: 3 экрана, оригинальная ручка меню и карбоновый ящик.">
+<meta property="og:title" content="Старый Лаунчер — полный AOSP 1.6">
+<meta property="og:description" content="Полный порт AOSP Launcher 1.6 (Donut): 39 классов, 26 лейаутов, оригинальная ручка и карбоновый ящик.">
 <meta property="og:url" content="https://karishka-sr.github.io/oldandroid/launcher.html">
 <meta property="og:image" content="https://karishka-sr.github.io/oldandroid/launcher-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Старый Лаунчер — APK</title>
+<title>Старый Лаунчер — полный AOSP 1.6</title>
 <style>
   :root { --bg:#000; --panel:#141414; --line:#303030; --text:#e6e6e6; --dim:#9a9a9a; --accent:#ff9600; --green:#a3cd35; }
   * { box-sizing: border-box; }
@@ -65,72 +65,85 @@
       <img src="oldlauncher-icon.png" alt="Иконка">
       <div>
         <h1>Старый Лаунчер</h1>
-        <div class="sub">по исходникам AOSP Android 1.6 · версия 2.0</div>
+        <div class="sub">полный порт AOSP Launcher 1.6 (Donut) · версия 3.0</div>
       </div>
     </div>
 
     <div class="card">
-      <a class="btn" href="oldlauncher-2.0.apk" download>
-        Скачать лаунчер
-        <small>oldlauncher-2.0.apk · 45 КБ · подписано</small>
+      <a class="btn" href="oldlauncher-3.0.apk" download>
+        Скачать полный порт
+        <small>oldlauncher-3.0.apk · 789 КБ · подписано</small>
       </a>
-      <div class="hash">SHA-256: 1edc283ea0abac7a9fe5b4033794f4d49e5b28ba9858f5e3694c8efa8939d96a</div>
+      <div class="hash">SHA-256: aa52b7f27d4982f7684389e854c7aa8c7c0b62c23e6d5bc6d341e6830fb444b2</div>
     </div>
 
     <div class="card">
-      <img class="preview" src="launcher-preview.png" alt="Домашний экран">
-      <div class="preview-hint">Домашний экран: 3 страницы, часы и ручка меню.</div>
+      <img class="preview" src="launcher-preview.png" alt="Домашний экран 1.6">
+      <div class="preview-hint">Домашний экран 1.6: поиск, 6 ярлыков и нижняя ручка.</div>
       <img class="preview" src="launcher-drawer.png" alt="Меню приложений" style="margin-top:12px;">
-      <div class="preview-hint">Меню приложений: карбоновая текстура из AOSP 1.6.</div>
-      <div class="preview-hint">Это макеты. На телефоне будут ваши иконки и обои.</div>
+      <div class="preview-hint">Меню приложений: карбоновая текстура, 4 колонки.</div>
+      <div class="preview-hint">Макеты. На телефоне — ваши обои и приложения.</div>
     </div>
 
-    <h2>Что взято из оригинала</h2>
+    <h2>Это не макет, а исходник</h2>
     <div class="card">
       <ul>
-        <li>Самый старый опубликованный исходник — <b>AOSP Launcher, Android 1.6 (Donut)</b>, тег <span class="mono">android-1.6_r1</span>. Исходники 1.0/1.5 в AOSP не выложены.</li>
-        <li>Оттуда: <b>3 рабочих экрана</b>, <b>нижняя ручка меню</b> (<span class="mono">tray_handle_*</span>), стрелки <span class="mono">ic_tray_expand/collapse</span>, <b>карбоновая текстура</b> ящика, сетка в 4 колонки и стиль подписей <span class="mono">WorkspaceIcon</span>.</li>
-        <li>Ресурсы AOSP используются по лицензии Apache 2.0.</li>
+        <li>Взято целиком: <b>AOSP Launcher, Android 1.6 (Donut)</b>, тег <span class="mono">android-1.6_r1</span> — <b>39 Java-классов</b>, <b>26 layout-файлов</b>, все drawable/values/xml.</li>
+        <li>Внутри — оригинальные <span class="mono">Launcher</span>, <span class="mono">Workspace</span>, <span class="mono">CellLayout</span>, <span class="mono">DragLayer</span>, <span class="mono">DragController</span>, <span class="mono">Folder</span>, <span class="mono">LiveFolder</span>, <span class="mono">AddAdapter</span>, <span class="mono">Search</span>, <span class="mono">LauncherProvider</span>, <span class="mono">AllAppsGridView</span>, <span class="mono">HandleView</span>.</li>
+        <li>Оригинальные <span class="mono">default_workspace.xml</span>, <span class="mono">launcher.xml</span>, <span class="mono">tray_handle_*</span>, <span class="mono">pattern_carbon_fiber_dark</span>, <span class="mono">WorkspaceIcon</span>.</li>
+        <li>Источник: <a class="file" href="https://android.googlesource.com/platform/packages/apps/Launcher/+/refs/tags/android-1.6_r1" target="_blank" rel="noopener">android.googlesource.com/.../Launcher @ android-1.6_r1</a> · Apache 2.0.</li>
       </ul>
+    </div>
+
+    <h2>Что пришлось заменить</h2>
+    <div class="card">
+      <ul>
+        <li><span class="mono">StatusBarManager</span> и пункт «Уведомления» — системные, обычному приложению недоступны.</li>
+        <li><span class="mono">ServiceManager</span>/<span class="mono">IWallpaperService</span> → <span class="mono">WallpaperManager</span>; <span class="mono">ISearchManager</span> → <span class="mono">SearchManager</span>; <span class="mono">XmlUtils</span> → разбор XML; <span class="mono">VMRuntime</span> убран.</li>
+        <li>Убраны <span class="mono">sharedUserId=android.uid.shared</span>, процесс <span class="mono">android.process.acore</span>, права <span class="mono">BIND_APPWIDGET</span>/<span class="mono">EXPAND_STATUS_BAR</span>/<span class="mono">READ_CONTACTS</span>.</li>
+        <li>Скрытые поля <span class="mono">View</span>/<span class="mono">Canvas</span> заменены на публичные getters/<span class="mono">save()</span>; добавлены <span class="mono">versionCode 3</span>, <span class="mono">exported</span>, <span class="mono">&lt;queries&gt;</span>.</li>
+        <li>Пункт «Виджеты» убран: хостинг виджетов требует системной подписи <span class="mono">BIND_APPWIDGET</span>.</li>
+      </ul>
+      <p class="note-inline">Всё остальное — оригинальная логика и ресурсы 1.6, без «сделаю похоже».</p>
     </div>
 
     <h2>Что умеет</h2>
     <div class="card">
       <ul>
-        <li><b>3 домашних экрана</b>, свайп влево/вправо.</li>
-        <li><b>Оригинальная ручка меню</b> внизу: нажатие открывает/закрывает ящик.</li>
-        <li><b>Меню приложений</b> с карбоновой текстурой, 4 колонки.</li>
-        <li><b>Аналоговые часы MALMO</b> и поиск Google на первом экране.</li>
-        <li><b>Долгое нажатие</b> на приложение: «Открыть», «Информация», «Удалить».</li>
-        <li><b>Настройки</b> — долгое нажатие на часы или ручку; там же «Сделать основным».</li>
-        <li>Выбор основным лаунчером (HOME).</li>
+        <li><b>3 рабочих экрана</b>, свайп, drag&drop иконок.</li>
+        <li><b>Папки</b>, live folders, добавление ярлыков, выбор обоев.</li>
+        <li><b>Оригинальная нижняя ручка</b> и <b>карбоновый ящик</b> приложений (4 колонки).</li>
+        <li><b>Поиск</b> и <b>меню</b>: Add, Wallpaper, Search, Settings.</li>
+        <li>Долгое нажатие на домашнем экране и на приложении.</li>
+        <li>Оригинальный стиль <span class="mono">WorkspaceIcon</span>: 13sp, белый текст с тенью.</li>
       </ul>
+      <p class="note-inline">Старые ярлыки 1.6 (Dialer, Contacts, Browser…) на современном телефоне могут не найтись — откройте ручку внизу, возьмите приложение из ящика и перетащите на домашний экран. Виджеты и «Уведомления» — только системному приложению.</p>
     </div>
 
-    <h2>Как сделать основным</h2>
+    <h2>Как поставить основным</h2>
     <div class="card">
       <ol>
-        <li>Установите <b>oldlauncher-2.0.apk</b> (обновит v1.0, пакет тот же).</li>
-        <li>Нажмите <b>Home</b>; выберите <b>«Старый Лаунчер»</b> → <b>«Всегда»</b>.</li>
-        <li>Если окно не появилось: откройте приложение → долгое нажатие на часы или ручку → <b>«Сделать основным»</b>.</li>
-        <li>Свайпайте влево/вправо между 3 экранами; ручка внизу открывает меню приложений.</li>
+        <li>Установите <b>oldlauncher-3.0.apk</b> — он обновит v2.0 (тот же пакет, versionCode 3).</li>
+        <li>Нажмите <b>Home</b> → выберите <b>«Старый Лаунчер»</b> → <b>«Всегда»</b>.</li>
+        <li>Если окно не появилось: Настройки → Приложения → Приложения по умолчанию → Главный экран → «Старый Лаунчер».</li>
+        <li>Ящик приложений — ручка внизу. Домашний экран 1.6 по умолчанию: поиск + 6 ярлыков.</li>
       </ol>
-      <p class="note-inline">Xiaomi/HyperOS: Настройки → Приложения → Приложения по умолчанию → Главный экран → «Старый Лаунчер». Чистый Android: Настройки → Приложения → Приложения по умолчанию → Главный экран.</p>
+      <p class="note-inline">Xiaomi/HyperOS: Настройки → Приложения → Приложения по умолчанию → Главный экран → «Старый Лаунчер».</p>
     </div>
 
     <h2>Данные файла</h2>
     <div class="card kv">
       <div>Пакет</div><div class="mono">com.oldandroid.launcher</div>
-      <div>Версия</div><div class="mono">2.0 (versionCode 2)</div>
-      <div>minSdkVersion</div><div class="mono">21 (Android 5.0)</div>
-      <div>targetSdkVersion</div><div class="mono">34 (Android 14)</div>
+      <div>Версия</div><div class="mono">3.0 (versionCode 3)</div>
+      <div>Классов</div><div class="mono">39 Java + 26 layout</div>
+      <div>Размер</div><div class="mono">808 056 байт</div>
       <div>Подпись</div><div class="mono">v1 + v2 + v3</div>
-      <div>Размер</div><div class="mono">46 190 байт</div>
-      <div>Разрешения</div><div class="mono">нет</div>
+      <div>minSdk / targetSdk</div><div class="mono">21 (Android 5.0) / 34 (Android 14)</div>
+      <div>Разрешения</div><div class="mono">SET_WALLPAPER, SET_WALLPAPER_HINTS, VIBRATE + shortcut permissions</div>
     </div>
 
     <div class="note">
-      Это отдельное приложение: устанавливается рядом со «Старым Андроидом» и не заменяет его. Версия 2.0 ставится поверх 1.0.
+      Это отдельное приложение: устанавливается рядом со «Старым Андроидом»; v3.0 ставится поверх v2.0.
       <a class="file" href="./">← Вернуться к «Старому Андроиду»</a>
     </div>
   </div>
