@@ -4,6 +4,7 @@ const ASSETS = [
   'index.html',
   'launcher.html',
   'launcher-preview.png',
+  'oldlauncher-icon.png',
   'icon.png',
   'icon-192.png',
   'icon-512.png',
