@@ -74,7 +74,16 @@
         Скачать полный порт
         <small>oldlauncher-3.0.apk · 789 КБ · подписано</small>
       </a>
-      <div class="hash">SHA-256: aa52b7f27d4982f7684389e854c7aa8c7c0b62c23e6d5bc6d341e6830fb444b2</div>
+      <div class="hash">SHA-256: a073590d889e593e919cc2664634b71f973edf890cd923c0adee1ae59677945e</div>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0;"><b>Пишет «Приложение не установлено»?</b> Если старый APK подписан другим ключом или установщик не даёт обновить — поставьте отдельный пакет. Он не обновляет старый, а ставится рядом и называется «Старый Лаунчер AOSP».</p>
+      <a class="btn" href="oldlauncher-3.0-standalone.apk" download>
+        Скачать отдельный пакет
+        <small>oldlauncher-3.0-standalone.apk · 789 КБ · package com.oldandroid.launcher3</small>
+      </a>
+      <div class="hash">SHA-256: 6155a7a831bd239a29b5a86c416faad8010ce9c93a16c5bc5cf5f09fa7debd4e</div>
     </div>
 
     <div class="card">
@@ -101,7 +110,7 @@
         <li><span class="mono">StatusBarManager</span> и пункт «Уведомления» — системные, обычному приложению недоступны.</li>
         <li><span class="mono">ServiceManager</span>/<span class="mono">IWallpaperService</span> → <span class="mono">WallpaperManager</span>; <span class="mono">ISearchManager</span> → <span class="mono">SearchManager</span>; <span class="mono">XmlUtils</span> → разбор XML; <span class="mono">VMRuntime</span> убран.</li>
         <li>Убраны <span class="mono">sharedUserId=android.uid.shared</span>, процесс <span class="mono">android.process.acore</span>, права <span class="mono">BIND_APPWIDGET</span>/<span class="mono">EXPAND_STATUS_BAR</span>/<span class="mono">READ_CONTACTS</span>.</li>
-        <li>Скрытые поля <span class="mono">View</span>/<span class="mono">Canvas</span> заменены на публичные getters/<span class="mono">save()</span>; добавлены <span class="mono">versionCode 3</span>, <span class="mono">exported</span>, <span class="mono">&lt;queries&gt;</span>.</li>
+        <li>Скрытые поля <span class="mono">View</span>/<span class="mono">Canvas</span> заменены на публичные getters/<span class="mono">save()</span>; добавлены <span class="mono">versionCode 3</span>, <span class="mono">exported</span>, <span class="mono">QUERY_ALL_PACKAGES</span>.</li>
         <li>Пункт «Виджеты» убран: хостинг виджетов требует системной подписи <span class="mono">BIND_APPWIDGET</span>.</li>
       </ul>
       <p class="note-inline">Всё остальное — оригинальная логика и ресурсы 1.6, без «сделаю похоже».</p>
@@ -123,7 +132,7 @@
     <h2>Как поставить основным</h2>
     <div class="card">
       <ol>
-        <li>Установите <b>oldlauncher-3.0.apk</b> — он обновит v2.0 (тот же пакет, versionCode 3).</li>
+        <li>Установите <b>oldlauncher-3.0.apk</b> — он обновит v2.0, если подпись совпадает. Если установщик пишет «Приложение не установлено» — удалите старый лаунчер или поставьте отдельный пакет.</li>
         <li>Нажмите <b>Home</b> → выберите <b>«Старый Лаунчер»</b> → <b>«Всегда»</b>.</li>
         <li>Если окно не появилось: Настройки → Приложения → Приложения по умолчанию → Главный экран → «Старый Лаунчер».</li>
         <li>Ящик приложений — ручка внизу. Домашний экран 1.6 по умолчанию: поиск + 6 ярлыков.</li>
@@ -139,11 +148,11 @@
       <div>Размер</div><div class="mono">808 056 байт</div>
       <div>Подпись</div><div class="mono">v1 + v2 + v3</div>
       <div>minSdk / targetSdk</div><div class="mono">21 (Android 5.0) / 34 (Android 14)</div>
-      <div>Разрешения</div><div class="mono">SET_WALLPAPER, SET_WALLPAPER_HINTS, VIBRATE + shortcut permissions</div>
+      <div>Разрешения</div><div class="mono">SET_WALLPAPER, SET_WALLPAPER_HINTS, VIBRATE, QUERY_ALL_PACKAGES + shortcut permissions</div>
     </div>
 
     <div class="note">
-      Это отдельное приложение: устанавливается рядом со «Старым Андроидом»; v3.0 ставится поверх v2.0.
+      Это отдельное приложение: устанавливается рядом со «Старым Андроидом»; v3.0 обновляет v2.0 при совпадении подписи, иначе используйте отдельный пакет.
       <a class="file" href="./">← Вернуться к «Старому Андроиду»</a>
     </div>
   </div>

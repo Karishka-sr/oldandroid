@@ -1,4 +1,4 @@
-const CACHE = 'oldandroid-v8';
+const CACHE = 'oldandroid-v9';
 const ASSETS = [
   './',
   'index.html',
@@ -14,7 +14,8 @@ const ASSETS = [
   'oldandroid-1.2.apk',
   'oldandroid-1.2-special.apk',
   'oldandroid-1.2-special.zip',
-  'oldlauncher-3.0.apk'
+  'oldlauncher-3.0.apk',
+  'oldlauncher-3.0-standalone.apk'
 ];
 
 self.addEventListener('install', (event) => {
