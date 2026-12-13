@@ -1,4 +1,4 @@
-const CACHE = 'oldandroid-v11';
+const CACHE = 'oldandroid-v12';
 const ASSETS = [
   './',
   'index.html',
@@ -10,14 +10,7 @@ const ASSETS = [
   'icon-192.png',
   'icon-512.png',
   'manifest.json',
-  'qr.png',
-  'oldandroid-1.2.apk',
-  'oldandroid-1.2-special.apk',
-  'oldandroid-1.2-special.zip',
-  'oldlauncher-3.0.apk',
-  'oldlauncher-3.0-standalone.apk',
-  'oldlauncher-3.0-legacy.apk',
-  'oldlauncher-3.0-universal.apk'
+  'qr.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -38,6 +31,13 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Never intercept APK/ZIP: let the browser download them directly.
+  if (url.pathname.endsWith('.apk') || url.pathname.endsWith('.zip')) return;
+
   const request = event.request;
   const isDocument = request.mode === 'navigate' || request.destination === 'document';
 
@@ -55,15 +55,6 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
-        }
-        return response;
-      }).catch(() => caches.match('index.html'));
-    })
+    caches.match(request).then((cached) => cached || fetch(request))
   );
 });

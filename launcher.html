@@ -79,6 +79,23 @@
     </div>
 
     <div class="card">
+      <p style="margin-top:0;"><b>APK не скачивается?</b> Скачайте ZIP — распакуйте и установите APK. Или зеркала:</p>
+      <a class="btn" href="oldlauncher-3.0-universal.zip" download>
+        Скачать ZIP с universal
+        <small>oldlauncher-3.0-universal.zip · 707 КБ · внутри APK + INSTALL.txt</small>
+      </a>
+      <div class="hash">SHA-256: 92f361f26b67fe9f0076506e097ce9444975154731ba77c929bf835525ddf291</div>
+      <p class="note-inline">
+        Зеркала:
+        <a class="file" href="https://cdn.jsdelivr.net/gh/Karishka-sr/oldandroid@main/oldlauncher-3.0-universal.apk">jsDelivr APK</a> ·
+        <a class="file" href="https://raw.githubusercontent.com/Karishka-sr/oldandroid/main/oldlauncher-3.0-universal.apk">GitHub raw APK</a> ·
+        <a class="file" href="https://github.com/Karishka-sr/oldandroid/releases/tag/v3.0">GitHub Release</a>
+      </p>
+      <p class="note-inline">Не открывай ссылку во встроенном браузере Telegram/WhatsApp — скопируй в Chrome. Если Chrome блокирует APK — скачай ZIP.</p>
+      <p class="note-inline"><button onclick="resetCache()" style="background:#222;color:#e6e6e6;border:1px solid #444;border-radius:4px;padding:8px 10px;">Сбросить кеш сайта</button></p>
+    </div>
+
+    <div class="card">
       <a class="btn" href="oldlauncher-3.0.apk" download>
         Скачать полный порт
         <small>oldlauncher-3.0.apk · 789 КБ · подписано</small>
@@ -175,5 +192,18 @@
       <a class="file" href="./">← Вернуться к «Старому Андроиду»</a>
     </div>
   </div>
+  <script>
+  function resetCache() {
+    caches.keys()
+      .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+      .then(() => {
+        if (navigator.serviceWorker) {
+          return navigator.serviceWorker.getRegistrations()
+            .then((regs) => Promise.all(regs.map((r) => r.unregister())));
+        }
+      })
+      .then(() => location.reload());
+  }
+  </script>
 </body>
 </html>
