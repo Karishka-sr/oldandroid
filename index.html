@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Старый Андроид — APK</title>
+<style>
+  :root { --bg:#000; --panel:#141414; --line:#303030; --text:#e6e6e6; --dim:#9a9a9a; --accent:#ff9600; --green:#a3cd35; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", "Droid Sans", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .statusbar {
+    height: 22px; background: #000; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 10px; font-size: 11px; color: var(--dim);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px; }
+  .header { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .header img { width: 56px; height: 56px; border-radius: 12px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  .sub { color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 14px; margin: 14px 0;
+  }
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(#4e4e4e, #222); border: 1px solid #3a3a3a; border-radius: 4px;
+    color: var(--text); font-size: 18px; font-weight: 700; padding: 14px; margin: 8px 0;
+  }
+  .btn:hover { background: linear-gradient(#7d7d7d, #4a4a4a); }
+  .btn small { display:block; font-weight: 400; font-size: 12px; color: var(--dim); margin-top: 3px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 18px 0 8px; }
+  ul, ol { margin: 0; padding-left: 18px; }
+  li { margin: 4px 0; }
+  code, .mono { font-family: "Courier New", monospace; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 4px 10px; font-size: 13px; }
+  .kv div:nth-child(odd) { color: var(--dim); }
+  a.file { color: var(--green); }
+  .note { color: var(--dim); font-size: 12px; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; }
+  .droid { color: var(--green); }
+  button.btn { font-family: inherit; cursor: pointer; }
+  .share-row { display: flex; gap: 8px; }
+  .share-row .btn { flex: 1; font-size: 15px; padding: 12px 8px; }
+  .qr-wrap { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .qr { width: 116px; height: 116px; background: #fff; border-radius: 8px; padding: 6px; }
+  .qr-hint { color: var(--dim); font-size: 12px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #2a2a2a; border: 1px solid #444; color: #fff;
+    padding: 10px 16px; border-radius: 6px; opacity: 0; pointer-events: none;
+    transition: opacity .2s; font-size: 14px; max-width: 90%; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="statusbar"><span>▓▓▓ 3G</span><span>12:00</span><span>▮▮▮ 87%</span></div>
+  <div class="wrap">
+    <div class="header">
+      <img src="icon.png" alt="Иконка">
+      <div>
+        <h1>Старый Андроид</h1>
+        <div class="sub">классика 2008 · версия 1.1 · 10 разделов</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="btn" href="oldandroid-1.1.apk" download>
+        Скачать APK
+        <small>oldandroid-1.1.apk · 78 КБ · подписано</small>
+      </a>
+      <div class="mono" style="font-size:11px;color:var(--dim);word-break:break-all;">
+        SHA-256: 237d146da1014b1042a5376eeda5568ceaaba08666cd968d18e44e50bef7369f
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="share-row">
+        <button class="btn" id="shareBtn">Отправить другу</button>
+        <button class="btn" id="installBtn">Установить приложение</button>
+      </div>
+      <div class="qr-wrap">
+        <img class="qr" src="qr.png" alt="QR-код на эту страницу">
+        <div class="qr-hint">
+          Наведи камеру телефона —<br>
+          страница откроется сама.<br>
+          Можно добавить её на главный экран.
+        </div>
+      </div>
+    </div>
+
+    <h2>Что внутри</h2>
+    <div class="card">
+      <ul>
+        <li><b>Сведения о телефоне</b> — ID устройства, модель, производитель, версия Android, экран, память, батарея.</li>
+        <li><b>Настройки</b> — старый добрый экран настроек: имя, звуки, вибрация, тема.</li>
+        <li><b>Заметки</b> — создание, правка и удаление (SQLite, как в 2008).</li>
+        <li><b>Календарь</b> — месячная сетка и события по дням (рисуется вручную).</li>
+        <li><b>Калькулятор</b> — четыре действия, как в первых прошивках.</li>
+        <li><b>Часы</b> — текущее время, секундомер и таймер с вибрацией.</li>
+        <li><b>Конвертер</b> — длина, масса, температура, площадь, объём, скорость, данные, время.</li>
+        <li><b>Генератор</b> — кубик, монетка, случайное число и пароль.</li>
+        <li><b>Фонарик</b> — яркая подсветка экраном, без камеры и разрешений.</li>
+        <li><b>Список дел</b> — чек-лист: тап отмечает, долгое нажатие удаляет.</li>
+      </ul>
+      <p style="color:var(--dim);font-size:13px;margin-bottom:0;">
+        Тёмная классическая тема, кнопка «Меню» внизу экрана, только Java, без Kotlin.
+        Собрано вручную: <span class="mono">aapt → javac → d8 → zipalign → apksigner</span>.
+      </p>
+    </div>
+
+    <h2>Установка</h2>
+    <div class="card">
+      <ol>
+        <li>Скачайте APK на телефон.</li>
+        <li>Откройте файл — Android спросит разрешение «установка из неизвестных источников». Разрешите.</li>
+        <li>Готово: на рабочем столе появится иконка <span class="droid">зелёного дроида</span>.</li>
+      </ol>
+    </div>
+
+    <h2>Данные файла</h2>
+    <div class="card kv">
+      <div>Пакет</div><div class="mono">com.oldandroid.app</div>
+      <div>Версия</div><div class="mono">1.1 (versionCode 2)</div>
+      <div>minSdkVersion</div><div class="mono">8 (Android 2.2)</div>
+      <div>targetSdkVersion</div><div class="mono">34 (Android 14)</div>
+      <div>Подпись</div><div class="mono">v1 + v2 + v3</div>
+      <div>Размер</div><div class="mono">79 828 байт</div>
+    </div>
+
+    <div class="note">
+      Это демонстрационное приложение в стиле первых версий Android. Собрано без Gradle, вручную.
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var SHARE_URL = 'https://work-1-bevdifhayprxtfuj.prod-runtime.all-hands.dev/';
+    var SHARE_TITLE = 'Старый Андроид — APK';
+    var SHARE_TEXT = 'Приложение в стиле первых Android. Скачай APK:';
+
+    function toast(message) {
+      var el = document.getElementById('toast');
+      el.textContent = message;
+      el.className = 'toast show';
+      setTimeout(function () { el.className = 'toast'; }, 2600);
+    }
+
+    document.getElementById('shareBtn').addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(SHARE_URL).then(function () {
+          toast('Ссылка скопирована — отправь другу');
+        }, function () {
+          window.prompt('Скопируй ссылку:', SHARE_URL);
+        });
+      } else {
+        window.prompt('Скопируй ссылку:', SHARE_URL);
+      }
+    });
+
+    var deferredInstall = null;
+    var installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+    });
+    installBtn.addEventListener('click', function () {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        deferredInstall = null;
+        return;
+      }
+      toast('Меню браузера → «Добавить на главный экран»');
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
