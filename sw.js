@@ -1,7 +1,9 @@
-const CACHE = 'oldandroid-v5';
+const CACHE = 'oldandroid-v6';
 const ASSETS = [
   './',
   'index.html',
+  'launcher.html',
+  'launcher-preview.png',
   'icon.png',
   'icon-192.png',
   'icon-512.png',
@@ -9,7 +11,8 @@ const ASSETS = [
   'qr.png',
   'oldandroid-1.2.apk',
   'oldandroid-1.2-special.apk',
-  'oldandroid-1.2-special.zip'
+  'oldandroid-1.2-special.zip',
+  'oldlauncher-1.0.apk'
 ];
 
 self.addEventListener('install', (event) => {

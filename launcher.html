@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="canonical" href="https://karishka-sr.github.io/oldandroid/launcher.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Старый Лаунчер — APK">
+<meta property="og:description" content="Лаунчер в стиле первых Android (2008–2010): 5 экранов, аналоговые часы, док и меню приложений.">
+<meta property="og:url" content="https://karishka-sr.github.io/oldandroid/launcher.html">
+<meta property="og:image" content="https://karishka-sr.github.io/oldandroid/launcher-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Старый Лаунчер — APK</title>
+<style>
+  :root { --bg:#000; --panel:#141414; --line:#303030; --text:#e6e6e6; --dim:#9a9a9a; --accent:#ff9600; --green:#a3cd35; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", "Droid Sans", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .statusbar {
+    height: 22px; background: #000; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 10px; font-size: 11px; color: var(--dim);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px; }
+  .header { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .header img { width: 56px; height: 56px; border-radius: 12px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  .sub { color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 14px; margin: 14px 0;
+  }
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(#4e4e4e, #222); border: 1px solid #3a3a3a; border-radius: 4px;
+    color: var(--text); font-size: 18px; font-weight: 700; padding: 14px; margin: 8px 0;
+  }
+  .btn:hover { background: linear-gradient(#7d7d7d, #4a4a4a); }
+  .btn small { display:block; font-weight: 400; font-size: 12px; color: var(--dim); margin-top: 3px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 18px 0 8px; }
+  ul, ol { margin: 0; padding-left: 18px; }
+  li { margin: 4px 0; }
+  code, .mono { font-family: "Courier New", monospace; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 4px 10px; font-size: 13px; }
+  .kv div:nth-child(odd) { color: var(--dim); }
+  a.file { color: var(--green); }
+  .note { color: var(--dim); font-size: 12px; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; }
+  .preview { display: block; width: 100%; max-width: 300px; margin: 0 auto; border-radius: 14px; border: 1px solid #444; box-shadow: 0 10px 30px #000; }
+  .preview-hint { text-align: center; color: var(--dim); font-size: 12px; margin-top: 8px; }
+  .hash { color: var(--dim); font-size: 11px; word-break: break-all; margin-top: 6px; }
+  .note-inline { color: var(--dim); font-size: 13px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+  <div class="statusbar"><span>▓▓▓ 3G</span><span>12:00</span><span>▮▮▮ 87%</span></div>
+  <div class="wrap">
+    <div class="header">
+      <img src="icon.png" alt="Иконка">
+      <div>
+        <h1>Старый Лаунчер</h1>
+        <div class="sub">лаунчер в стиле первых Android · версия 1.0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="btn" href="oldlauncher-1.0.apk" download>
+        Скачать лаунчер
+        <small>oldlauncher-1.0.apk · 41 КБ · подписано</small>
+      </a>
+      <div class="hash">SHA-256: 31e958afadd9d2ca26506587eb9dbf3743c18737adb8be6184e61a353e3498fb</div>
+    </div>
+
+    <div class="card">
+      <img class="preview" src="launcher-preview.png" alt="Макет интерфейса лаунчера">
+      <div class="preview-hint">Макет интерфейса. На телефоне будут ваши настоящие иконки и обои.</div>
+    </div>
+
+    <h2>Что умеет</h2>
+    <div class="card">
+      <ul>
+        <li><b>5 домашних экранов</b> с точками страниц — как в первых Android.</li>
+        <li><b>Аналоговые часы</b> и дата на главном экране.</li>
+        <li><b>Строка поиска</b> — открывает Google в браузере.</li>
+        <li><b>Док</b>: Телефон, Контакты, Меню, СМС, Браузер.</li>
+        <li><b>Меню приложений</b> — выезжает снизу, сетка в 4 колонки.</li>
+        <li><b>Долгое нажатие</b> на приложение: «Открыть», «Информация», «Удалить».</li>
+        <li><b>Настройки</b> — шестерёнка вверху или долгое нажатие на часы.</li>
+      </ul>
+    </div>
+
+    <h2>Как сделать основным</h2>
+    <div class="card">
+      <ol>
+        <li>Установите <b>oldlauncher-1.0.apk</b>.</li>
+        <li>Нажмите кнопку <b>Home</b> (или проведите вверх). Android предложит выбрать лаунчер.</li>
+        <li>Выберите <b>«Старый Лаунчер»</b> и нажмите <b>«Всегда»</b>.</li>
+        <li>Если окно не появилось: откройте «Старый Лаунчер» → шестерёнка → <b>«Сделать основным»</b>.</li>
+      </ol>
+      <p class="note-inline">На Xiaomi/HyperOS: Настройки → Приложения → Приложения по умолчанию → Главный экран → «Старый Лаунчер». На чистых Android: Настройки → Приложения → Приложения по умолчанию → Главный экран.</p>
+    </div>
+
+    <h2>Данные файла</h2>
+    <div class="card kv">
+      <div>Пакет</div><div class="mono">com.oldandroid.launcher</div>
+      <div>Версия</div><div class="mono">1.0 (versionCode 1)</div>
+      <div>minSdkVersion</div><div class="mono">21 (Android 5.0)</div>
+      <div>targetSdkVersion</div><div class="mono">34 (Android 14)</div>
+      <div>Подпись</div><div class="mono">v1 + v2 + v3</div>
+      <div>Размер</div><div class="mono">41 461 байт</div>
+      <div>Разрешения</div><div class="mono">нет</div>
+    </div>
+
+    <div class="note">
+      Это отдельное приложение: оно устанавливается рядом со «Старым Андроидом» и не заменяет его.
+      <a class="file" href="./">← Вернуться к «Старому Андроиду»</a>
+    </div>
+  </div>
+</body>
+</html>
