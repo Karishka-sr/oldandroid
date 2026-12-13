@@ -91,6 +91,7 @@
         <a class="file" href="https://raw.githubusercontent.com/Karishka-sr/oldandroid/main/oldlauncher-3.0-universal.apk">GitHub raw APK</a> ·
         <a class="file" href="https://github.com/Karishka-sr/oldandroid/releases/tag/v3.0">GitHub Release</a>
       </p>
+      <p class="note-inline">Совсем не качается APK? Скачай <a class="file" href="oldlauncher-3.0-universal.bin" download>.bin</a> и переименуй его в <span class="mono">oldlauncher-3.0-universal.apk</span>.</p>
       <p class="note-inline">Не открывай ссылку во встроенном браузере Telegram/WhatsApp — скопируй в Chrome. Если Chrome блокирует APK — скачай ZIP.</p>
       <p class="note-inline"><button onclick="resetCache()" style="background:#222;color:#e6e6e6;border:1px solid #444;border-radius:4px;padding:8px 10px;">Сбросить кеш сайта</button></p>
     </div>
@@ -204,6 +205,16 @@
       })
       .then(() => location.reload());
   }
+  (function () {
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (r) { r.unregister(); });
+      });
+    }
+    if (window.caches) {
+      caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); });
+    }
+  })();
   </script>
 </body>
 </html>
