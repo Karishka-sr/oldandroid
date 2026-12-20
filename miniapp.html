@@ -3,74 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🎁 KlifGram Free Gifts — Мини-апп</title>
+<title>KlifGram Games — мини-апп</title>
 <style>
-  :root {
-    --bg: #17212b; --card: #212d3a; --accent: #31b3ff; --ok: #4adf72;
-    --txt: #f5f5f5; --muted: #8a96a8;
+  :root{
+    --bg:#10141c; --card:#1b2230; --card2:#232d3f; --line:#2c3850;
+    --ac:#4ba3ff; --ac2:#7dd3ff; --ok:#3ddc84; --bad:#ff5b6a; --gold:#ffc857;
+    --txt:#eef2f8; --mut:#8ca0b8;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--txt);
-    min-height: 100vh; padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(1100px 700px at 85% -10%,#1c2b48 0%,var(--bg) 58%);
+    color:var(--txt); min-height:100vh; user-select:none;
+    padding-bottom:calc(22px + env(safe-area-inset-bottom));
   }
-  .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-  .logo .ic { font-size: 40px; }
-  h1 { font-size: 22px; font-weight: 800; }
-  .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
-  .card {
-    background: var(--card); border-radius: 14px; padding: 14px 16px;
-    margin-bottom: 12px;
-  }
-  .card h2 { font-size: 15px; margin-bottom: 8px; }
-  .row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
-  .row .k { color: var(--muted); }
-  .badge { color: var(--accent); font-weight: 700; }
-  .badge.ok { color: var(--ok); }
-  .note { color: var(--muted); font-size: 12px; line-height: 1.5; }
-  .btn {
-    display: block; width: 100%; margin-top: 14px; padding: 12px;
-    background: var(--accent); color: #0a121a; border: 0; border-radius: 10px;
-    font-size: 15px; font-weight: 800; cursor: pointer;
-  }
+  .wrap{max-width:520px;margin:0 auto;padding:16px 14px}
+  svg{display:inline-block;flex:0 0 auto}
+  header{display:flex;align-items:center;gap:12px;margin:4px 2px 16px}
+  .logo{width:52px;height:52px;border-radius:16px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#3b82f6,#9333ea);box-shadow:0 6px 18px rgba(99,120,255,.35)}
+  .logo svg{width:30px;height:30px}
+  h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+  .sub{font-size:12px;color:var(--mut);margin-top:2px}
+  .chips{margin-left:auto;background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;display:flex;align-items:center;gap:7px;font-weight:700}
+  .chips svg{width:16px;height:16px}
+  nav{display:flex;gap:8px;margin-bottom:14px}
+  nav button{flex:1;padding:10px 2px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+    color:var(--mut);font-weight:700;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+  nav button svg{width:18px;height:18px}
+  nav button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:15px;display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .card h2 svg{width:20px;height:20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tile{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;transition:transform .08s}
+  .tile:active{transform:scale(.96)}
+  .tile svg{width:30px;height:30px;margin-bottom:7px}
+  .tile .t{font-weight:700;font-size:13px}
+  .tile .d{font-size:11px;color:var(--mut);margin-top:3px}
+  .btn{display:block;width:100%;padding:12px;border:0;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;color:#0b1220}
+  .btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2))}
+  .btn.g{background:linear-gradient(135deg,#34d399,#3ddc84)}
+  .btn.o{background:linear-gradient(135deg,#f6b73c,#ffd166)}
+  .btn:disabled{opacity:.4;filter:grayscale(.5)}
+  .betrow{display:flex;gap:8px;margin:10px 0}
+  .betrow button{flex:1;padding:9px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+    color:var(--txt);font-weight:700;font-size:13px;cursor:pointer}
+  .betrow button.on{background:var(--ac);color:#0b1220;border-color:transparent}
+  .result{margin-top:12px;border-radius:12px;padding:11px;font-weight:700;text-align:center;font-size:14px}
+  .result.win{background:rgba(61,220,132,.16);color:#ffd166;border:1px solid rgba(61,220,132,.4)}
+  .result.lose{background:rgba(255,91,106,.14);color:var(--bad);border:1px solid rgba(255,91,106,.4)}
+  .result.info{background:rgba(75,163,255,.13);color:var(--ac2);border:1px solid rgba(75,163,255,.35)}
+  .choices{margin-top:4px}
+  .opt{display:block;width:100%;text-align:left;padding:11px 12px;margin-bottom:8px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:600;font-size:14px;cursor:pointer}
+  .opt:active{background:#2c3850}
+  .opt svg{width:18px;height:18px;vertical-align:-4px;margin-right:8px}
+  .table3{display:flex;gap:10px;justify-content:center;margin:14px 0}
+  .cell{width:64px;height:64px;border-radius:12px;background:#0d1420;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .cell svg{width:44px;height:44px}
+  .dices{display:flex;gap:14px;align-items:center;justify-content:center;margin:12px 0}
+  .dices .cell{width:74px;height:74px}
+  .dices .cell svg{width:52px;height:52px}
+  .dices .vs{color:var(--mut);font-weight:800}
+  .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .memcard{aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,#263143,#1d2737);border:1px solid var(--line);
+    cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .memcard svg{width:62%;height:62%}
+  .memcard.hidden{background:#0d1420}
+  .memcard.hidden svg{display:none}
+  .q{font-weight:700;font-size:15px;margin:8px 0 12px}
+  .note{font-size:12px;color:var(--mut);line-height:1.55;margin-top:4px}
+  .rx-box{margin:12px 0;border-radius:14px;height:110px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+  .rx-red{background:#7f1d2b;color:#fecaca}
+  .rx-green{background:#155724;color:#bbf7d0;cursor:pointer}
+  .rx-wait{background:#1e3a5f;color:#bfdbfe}
 </style>
 </head>
 <body>
-  <div class="logo"><div class="ic">🎁</div><div>
-    <h1>KlifGram Free Gifts</h1>
-    <div class="sub">Мини-апп бота • получай подарки-NFT за задания, игры и квизы</div>
-  </div></div>
-
-  <div class="card">
-    <h2>🎰 Казино</h2>
-    <div class="row"><span class="k">Депозит</span><span class="badge ok">100 – 300 000 ⭐</span></div>
-    <div class="row"><span class="k">Выигрыш</span><span class="badge">NFT-подарок + возврат ставки</span></div>
-    <div class="row"><span class="k">Проигрыш</span><span class="badge">звёзды потрачены</span></div>
+<div class="wrap">
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd3ff"/></linearGradient></defs><path d="M4 8.4c0-.7.5-1.2 1.2-1.2h13.6c.7 0 1.2.5 1.2 1.2V11H4V8.4Z" fill="url(#lg)"/><path d="M4 13h16v5.1c0 1-.8 1.8-1.8 1.8H5.8c-1 0-1.8-.8-1.8-1.8V13Z" fill="url(#lg)" opacity=".85"/><path d="M2 8.6C4.2 6.5 7.6 5.7 12 8.1c4.4-2.4 7.8-1.6 10 .5-.5 2-2 3.1-4.4 3H6.4C4 11.6 2.5 10.5 2 8.6Z" fill="url(#lg)" opacity=".7"/></svg>
   </div>
-
-  <div class="card">
-    <h2>📋 Задания</h2>
-    <div class="row"><span class="k">Загадки</span><span class="badge">20 шт</span></div>
-    <div class="row"><span class="k">Викторина</span><span class="badge">24 вопроса</span></div>
-    <div class="row"><span class="k">Анаграммы</span><span class="badge">24 шт</span></div>
-    <div class="row"><span class="k">Математика / Тапалка</span><span class="badge ok">каждый день</span></div>
-    <div class="note">За каждое выполненное задание — подарок 🎁</div>
+  <div><h1>KlifGram Games</h1><div class="sub">Мини-апп бота · играй и выигрывай звёзды</div></div>
+  <div class="chips">
+    <svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe38a"/><stop offset="1" stop-color="#ffb430"/></linearGradient></defs><path d="M12 2l2.6 5.3 5.9.8-4.3 4.1 1 5.9L12 15.1l-5.2 3 1-5.9-4.3-4.1 5.9-.8L12 2Z" fill="url(#sg2)"/></svg>
+    <span id="chips">1000</span>
   </div>
+</header>
 
-  <div class="card">
-    <h2>🎮 Игры</h2>
-    <div class="row"><span class="k">Кубик, Монетка, КНБ</span><span class="badge">шанс 1:2</span></div>
-    <div class="row"><span class="k">Слоты</span><span class="badge">джекпот 1:216</span></div>
-    <div class="row"><span class="k">Мемо, Реакция, Дартс</span><span class="badge">много игр</span></div>
-    <div class="row"><span class="k">Викторина, Слова</span><span class="badge">на смекалку</span></div>
+<nav>
+  <button id="nav-casino" class="on"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="n1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#n1)"/><circle cx="8.2" cy="8.2" r="1.5" fill="#fff"/><circle cx="15.8" cy="8.2" r="1.5" fill="#fff"/><circle cx="12" cy="12" r="1.5" fill="#fff"/><circle cx="8.2" cy="15.8" r="1.5" fill="#fff"/><circle cx="15.8" cy="15.8" r="1.5" fill="#fff"/></svg>Казино</button>
+  <button id="nav-games"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="n2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc857"/><stop offset="1" stop-color="#e07b1a"/></linearGradient></defs><path d="M5 4h14c1.1 0 2 .9 2 2v5c0 1.1-.9 2-2 2H8v2.5c0 .8.7 1.5 1.5 1.5H17a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H9a5 5 0 0 1-5-5V6c0-1.1.9-2 1-2Z" fill="url(#n2)"/><circle cx="8.1" cy="12.5" r="1.4" fill="#10141c"/></svg>Игры</button>
+  <button id="nav-quests"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="n3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be6ff"/><stop offset="1" stop-color="#2f8ef7"/></linearGradient></defs><path d="M9 3h6a3 3 0 0 1 3 3v14c0 .6-.6 1-1.1.8L12 19l-4.9 1.8c-.5.2-1.1-.2-1.1-.8V6a3 3 0 0 1 3-3Z" fill="url(#n3)"/><path d="M9.5 10h5M9.5 14h3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Задания</button>
+</nav>
+
+<section id="s-casino">
+  <div class="grid2">
+    <div class="tile" onclick="openCas('red')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8f9b"/><stop offset="1" stop-color="#c81e35"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="#17181c"/><path d="M12 3a9 9 0 0 1 0 18 4.5 4.5 0 0 1 0-18Z" fill="url(#t1)"/><circle cx="12" cy="12" r="1.7" fill="#fff"/></svg>
+      <div class="t">Красное / Чёрное</div><div class="d">шанс 1 к 2 · ×2</div>
+    </div>
+    <div class="tile" onclick="openCas('num')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4f7c0"/><stop offset="1" stop-color="#0e8f3a"/></linearGradient></defs><circle cx="12" cy="12" r="9.2" fill="#17181c"/><path d="M12 3a9 9 0 0 1 9 9h-9Z" fill="url(#t2)"/><text x="12" y="16.4" text-anchor="middle" font-size="7.4" font-weight="800" fill="#eafff0">1-6</text><circle cx="12" cy="12" r="1.4" fill="#fff"/></svg>
+      <div class="t">Число 1–6</div><div class="d">угадай · ×6</div>
+    </div>
+    <div class="tile" onclick="openCas('hl')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#f59610"/></linearGradient></defs><path d="M7 3l5 4-5 4V3Z" fill="url(#t3)"/><path d="M17 3l-5 4 5 4V3Z" fill="url(#t3)" opacity=".72"/><path d="M9 21l-4-8 9 3-5 5Z" fill="url(#t3)" opacity=".55"/><path d="M15 21l4-8-9 3 5 5Z" fill="url(#t3)" opacity=".8"/></svg>
+      <div class="t">Больше / Меньше</div><div class="d">два кубика · ×2</div>
+    </div>
+    <div class="tile" onclick="openCas('slots')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="t4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d4ff"/><stop offset="1" stop-color="#6d5ae0"/></linearGradient></defs><rect x="4" y="3" width="16" height="18" rx="3" fill="url(#t4)"/><rect x="7" y="6" width="10" height="7" rx="1.4" fill="#1a1533"/><rect x="7.6" y="15.4" width="2.8" height="2.8" rx=".8" fill="#2e2a4d"/><rect x="11.6" y="15.4" width="2.8" height="2.8" rx=".8" fill="#2e2a4d"/><rect x="15.6" y="15.4" width="2.8" height="2.8" rx=".8" fill="#2e2a4d"/><path d="M9 16.8c1.3-1.9 2.9 1.2 4.9-1.6" stroke="#ffd166" stroke-width="1" fill="none"/></svg>
+      <div class="t">Слоты</div><div class="d">джекпот · ×30</div>
+    </div>
   </div>
-
-  <div class="card">
-    <h2>🛡 Антифарм</h2>
-    <div class="note">Если подарки приходят слишком часто — бот ставит паузу на несколько минут. Это защищает канал от фарма.</div>
+  <div class="card" style="margin-top:12px">
+    <h2><svg viewBox="0 0 24 24"><defs><linearGradient id="t5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be6ff"/><stop offset="1" stop-color="#2f8ef7"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#t5)"/><path d="M12 6.4v11.2M6.4 12h11.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Игра</h2>
+    <div id="cas-body" class="note" style="margin-top:0">Выбери игру сверху.</div>
   </div>
+</section>
 
-  <button class="btn" onclick="try { window.parent.postMessage({eventType:'web_app_close'}, '*'); } catch(e){}">Закрыть</button>
+<section id="s-games" style="display:none">
+  <div class="grid2">
+    <div class="tile" onclick="openMini('dice')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#g1)" transform="rotate(-8 12 12)"/><circle cx="8" cy="8" r="1.5" fill="#fff"/><circle cx="16" cy="16" r="1.5" fill="#fff"/><circle cx="8" cy="16" r="1.5" fill="#fff"/><circle cx="16" cy="8" r="1.5" fill="#fff"/></svg>
+      <div class="t">Кости</div><div class="d">против бота · ×2</div>
+    </div>
+    <div class="tile" onclick="openMini('mem')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb590"/><stop offset="1" stop-color="#ee5a8f"/></linearGradient></defs><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2" fill="url(#g2)"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2" fill="url(#g2)" opacity=".7"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2" fill="url(#g2)" opacity=".7"/><rect x="13" y="13" width="7.5" height="7.5" rx="2" fill="url(#g2)"/></svg>
+      <div class="t">Память</div><div class="d">найди пары · +400</div>
+    </div>
+    <div class="tile" onclick="openMini('reaction')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe38a"/><stop offset="1" stop-color="#ffb430"/></linearGradient></defs><path d="M13 2L5 13h4l-2 9 8-11h-4l2-9Z" fill="url(#g3)"/></svg>
+      <div class="t">Реакция</div><div class="d">жми на свет · +300</div>
+    </div>
+    <div class="tile" onclick="openMini('quiz')">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be6ff"/><stop offset="1" stop-color="#2f8ef7"/></linearGradient></defs><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z" fill="url(#g4)"/><path d="M9.6 9.2a2.6 2.6 0 1 1 3.1 2.6c-.8.3-1.4.9-1.4 1.9v.4" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg>
+      <div class="t">Викторина</div><div class="d">6 вопросов · +150</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2><svg viewBox="0 0 24 24"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc857"/><stop offset="1" stop-color="#e07b1a"/></linearGradient></defs><path d="M5 4h14c1.1 0 2 .9 2 2v5c0 1.1-.9 2-2 2H8v2.5c0 .8.7 1.5 1.5 1.5H17a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H9a5 5 0 0 1-5-5V6c0-1.1.9-2 1-2Z" fill="url(#g5)"/></svg>Мини-игра</h2>
+    <div id="mini-body" class="note" style="margin-top:0">Выбери игру сверху.</div>
+  </div>
+</section>
+
+<section id="s-quests" style="display:none">
+  <div class="card">
+    <h2><svg viewBox="0 0 24 24"><defs><linearGradient id="q1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be6ff"/><stop offset="1" stop-color="#2f8ef7"/></linearGradient></defs><path d="M9 3h6a3 3 0 0 1 3 3v14c0 .6-.6 1-1.1.8L12 19l-4.9 1.8c-.5.2-1.1-.2-1.1-.8V6a3 3 0 0 1 3-3Z" fill="url(#q1)"/><path d="M9.5 10h5M9.5 14h3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Квесты в боте</h2>
+    <div class="q">Что дают за задания в боте?</div>
+    <div class="note" style="margin-top:0">Загадки · викторина · анаграммы · математика · тапалка. За каждое задание в боте приходит подарок-NFT.<br>Открой меню бота → «Задания».</div>
+  </div>
+  <div class="card">
+    <h2><svg viewBox="0 0 24 24"><defs><linearGradient id="q2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be0c8"/><stop offset="1" stop-color="#2fbf71"/></linearGradient></defs><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3Z" fill="url(#q2)"/><path d="M8.5 12l2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Антифарм</h2>
+    <div class="note" style="margin-top:0">Если подарки приходят слишком часто, бот ставит паузу на несколько минут. Это защищает канал от накрутки.</div>
+  </div>
+</section>
+</div>
+
+<script>
+var chips = parseInt(localStorage.getItem('kg_chips')||'1000',10);
+function $id(x){return document.getElementById(x);}
+function setChips(n){chips=Math.max(0,n);localStorage.setItem('kg_chips',String(chips));$id('chips').textContent=chips;}
+
+function show(sec,btn){
+  ['s-casino','s-games','s-quests'].forEach(function(s){$id(s).style.display=(s===sec)?'':'none';});
+  ['nav-casino','nav-games','nav-quests'].forEach(function(b){$id(b).className=(b===btn)?'on':'';});
+}
+$id('nav-casino').onclick=function(){show('s-casino','nav-casino');};
+$id('nav-games').onclick=function(){show('s-games','nav-games');};
+$id('nav-quests').onclick=function(){show('s-quests','nav-quests');};
+
+function resBox(cls,msg){var d=document.createElement('div');d.className='result '+cls;d.textContent=msg;return d;}
+function betRow(cb){
+  var r=document.createElement('div');r.className='betrow';
+  [100,500,1000].forEach(function(b){
+    var k=document.createElement('button');k.textContent=b+' ⭐';
+    k.onclick=function(){[].forEach.call(r.children,function(x){x.className='';});k.className='on';cb(b);};
+    r.appendChild(k);
+  });
+  return r;
+}
+
+var diceIcons=[
+ '<svg viewBox="0 0 24 24"><defs><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#d1)"/></svg>',
+ '<svg viewBox="0 0 24 24"><defs><linearGradient id="d2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#d2)"/><circle cx="8.4" cy="8.4" r="1.6" fill="#fff"/><circle cx="15.6" cy="15.6" r="1.6" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 24 24"><defs><linearGradient id="d3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#d3)"/><circle cx="8.4" cy="8.4" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/><circle cx="15.6" cy="15.6" r="1.6" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 24 24"><defs><linearGradient id="d4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#d4)"/><circle cx="8.4" cy="8.4" r="1.6" fill="#fff"/><circle cx="15.6" cy="8.4" r="1.6" fill="#fff"/><circle cx="8.4" cy="15.6" r="1.6" fill="#fff"/><circle cx="15.6" cy="15.6" r="1.6" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 24 24"><defs><linearGradient id="d5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#d5)"/><circle cx="8.4" cy="8.4" r="1.6" fill="#fff"/><circle cx="8.4" cy="15.6" r="1.6" fill="#fff"/><circle cx="15.6" cy="15.6" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 24 24"><defs><linearGradient id="d6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb2ff"/><stop offset="1" stop-color="#5a6ff0"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="4" fill="url(#d6)"/><circle cx="8.4" cy="8.4" r="1.6" fill="#fff"/><circle cx="15.6" cy="8.4" r="1.6" fill="#fff"/><circle cx="8.4" cy="15.6" r="1.6" fill="#fff"/><circle cx="15.6" cy="15.6" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg>'
+];
+var slotIcons=[
+ '<svg viewBox="0 0 24 24"><path d="M12 3c2 0 3 1.5 3 3 0 1.2-.8 2-1.6 2.6 1.4.8 2.2 1.5 2.2 2.8 0 1.8-1.6 2.4-3.6 2.4s-3.6-.6-3.6-2.4c0-1.3.8-2 2.2-2.8C9.8 8 9 7.2 9 6c0-1.5 1-3 3-3Z" fill="#e74c3c"/><path d="M12 8.4c1.6 2 1.4 4 0 4.6-1.4-.6-1.6-2.6 0-4.6Z" fill="#7a1f16"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M12 3L9 9H4l4 4-1.5 6L12 15l5.5 4L16 13l4-4h-5L12 3Z" fill="#ffd166"/></svg>',
+ '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="#ffc857"/><circle cx="12" cy="12" r="6" fill="none" stroke="#c78b1f" stroke-width="1.4"/><rect x="6.8" y="11.2" width="10.4" height="1.6" rx=".8" fill="#c78b1f" transform="rotate(-18 12 12)"/></svg>',
+ '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.4" fill="#0e2a5c"/><text x="12" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#ffd166">7</text></svg>'
+];
+function diceCell(n){return '<div class="cell">'+diceIcons[n-1]+'</div>';}
+function slotCell(n){return '<div class="cell">'+slotIcons[n]+'</div>';}
+
+/* ============ КАЗИНО ============ */
+var ca={};
+function openCas(game){
+  ca={game:game};
+  var body=$id('cas-body');body.innerHTML='';
+  var title={red:'Красное / Чёрное',num:'Число 1–6',hl:'Больше / Меньше',slots:'Слоты'}[game];
+  var d=document.createElement('div');d.className='q';d.textContent=title;body.appendChild(d);
+  var rs=document.createElement('div');ca.rs=rs;
+  var br=betRow(function(b){ca.bet=b;renderCas();});
+  body.appendChild(br);
+  body.appendChild(rs);
+  renderCas();
+}
+function renderCas(){
+  var rs=ca.rs,game=ca.game;rs.innerHTML='';
+  if(!ca.bet){var i=document.createElement('div');i.className='note';i.textContent='Выбери ставку.';rs.appendChild(i);return;}
+  var c=document.createElement('div');c.className='choices';
+  if(game==='red'){
+    [['Красное','#ff4d5e'],['Чёрное','#28324a']].forEach(function(p,i){
+      var b=document.createElement('button');b.className='opt';
+      b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="'+p[1]+'"/></svg>'+p[0]+' · даёт ×2';
+      b.onclick=function(){playCas(i,2);};c.appendChild(b);
+    });
+  }else if(game==='num'){
+    for(var i=0;i<6;i++)(function(n){
+      var b=document.createElement('button');b.className='opt';
+      b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="#1d7fda"/><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">'+(n+1)+'</text></svg>Число '+(n+1)+' · даёт ×6';
+      b.onclick=function(){playCas(n,6);};c.appendChild(b);
+    })(i);
+  }else if(game==='hl'){
+    [['Больше','#2fbf71'],['Меньше','#ff8f9b']].forEach(function(p,i){
+      var b=document.createElement('button');b.className='opt';
+      b.innerHTML='<svg viewBox="0 0 24 24">'+(i===0?'<path d="M12 5l6 8H6l6-8Z" fill="'+p[1]+'"/>':'<path d="M12 19l-6-8h12l-6 8Z" fill="'+p[1]+'"/>')+'</svg>'+p[0]+' ';
+      b.onclick=function(){playHL(i);};c.appendChild(b);
+    });
+    var info=document.createElement('div');info.className='note';info.textContent='Выпадет 2 кубика — угадай, будет ли второй больше первого.';c.appendChild(info);
+  }else if(game==='slots'){
+    var rr=document.createElement('div');rr.className='table3';rr.id='sreels';rr.innerHTML=slotCell(0)+slotCell(0)+slotCell(0);
+    c.insertBefore(rr,c.firstChild);
+    var spin=document.createElement('button');spin.className='btn g';spin.textContent='Крутить барабаны · '+ca.bet+' ⭐';
+    spin.onclick=function(){spinSlots();};c.appendChild(spin);
+  }
+  rs.appendChild(c);
+}
+function playCas(choice,mult){
+  var rs=ca.rs;rs.innerHTML='';
+  if(chips<ca.bet){rs.appendChild(resBox('lose','Не хватает звёзд на балансе'));return;}
+  var res=Math.random()<0.5?0:1,win=res===choice;
+  if(win){setChips(chips+ca.bet*(mult-1));rs.appendChild(resBox('win','Выигрыш ×'+mult+' → +'+(ca.bet*(mult-1))+' ⭐'));}
+  else{setChips(chips-ca.bet);rs.appendChild(resBox('lose','Проигрыш → −'+ca.bet+' ⭐'));}
+  rs.appendChild(againBtn());
+}
+function playHL(choice){
+  var rs=ca.rs;rs.innerHTML='';
+  if(chips<ca.bet){rs.appendChild(resBox('lose','Не хватает звёзд'));return;}
+  var d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);
+  var win=(d2>d1?0:1)===choice;
+  var dd=document.createElement('div');dd.className='dices';dd.innerHTML=diceCell(d1)+'<span class="vs">→</span>'+diceCell(d2);
+  rs.appendChild(dd);
+  if(win){setChips(chips+ca.bet);rs.appendChild(resBox('win','Второй кубик '+(d2>d1?'больше':'меньше')+' — выигрыш +'+ca.bet+' ⭐'));}
+  else{setChips(chips-ca.bet);rs.appendChild(resBox('lose','Не угадал → −'+ca.bet+' ⭐'));}
+  rs.appendChild(againBtn());
+}
+function spinSlots(){
+  var rs=ca.rs,old=rs.querySelector('.result');if(old)old.remove();
+  if(chips<ca.bet){rs.appendChild(resBox('lose','Не хватает звёзд'));return;}
+  var t1=Math.floor(Math.random()*4),t2=Math.floor(Math.random()*4),t3=Math.floor(Math.random()*4);
+  $id('sreels').innerHTML=slotCell(t1)+slotCell(t2)+slotCell(t3);
+  setChips(chips-ca.bet);
+  if(t1===t2&&t2===t3){setChips(chips+ca.bet*30);rs.appendChild(resBox('win','ДЖЕКПОТ! ×30 → +'+ca.bet*29+' ⭐'));}
+  else if(t1===t2||t1===t3||t2===t3){setChips(chips+ca.bet*2);rs.appendChild(resBox('win','Пара — выигрыш ×2 → +'+ca.bet+' ⭐'));}
+  else{rs.appendChild(resBox('lose','Барабаны мимо → −'+ca.bet+' ⭐'));}
+  rs.appendChild(againBtn());
+}
+function againBtn(){var b=document.createElement('button');b.className='btn p';b.style.marginTop='10px';b.textContent='Ещё раз';b.onclick=function(){openCas(ca.game);};return b;}
+
+/* ============ Мини-игры ============ */
+var mi={};
+function openMini(id){
+  mi={id:id};
+  var body=$id('mini-body');body.innerHTML='';
+  if(id==='dice'){miDice();}
+  else if(id==='mem'){miMem();}
+  else if(id==='reaction'){miReaction();}
+  else if(id==='quiz'){miQuiz();}
+}
+function miDice(){
+  var b=$id('mini-body');
+  var q=document.createElement('div');q.className='q';q.textContent='Кости против бота: у кого больше, тот выиграл (×2).';
+  var d=document.createElement('div');d.className='dices';d.id='mdice';d.innerHTML=diceCell(3)+'<span class="vs">VS</span>'+diceCell(1);
+  var r=document.createElement('div');mi.dres=r;
+  var s=document.createElement('button');s.className='btn g';s.textContent='Кинуть кубик';
+  s.onclick=function(){spinDice();};
+  var br=betRow(function(x){mi.bet=x;});
+  b.appendChild(q);b.appendChild(br);b.appendChild(d);b.appendChild(r);b.appendChild(s);
+}
+function spinDice(){
+  if(!mi.bet){mi.dres.innerHTML='';mi.dres.appendChild(resBox('info','Сначала выбери ставку.'));return;}
+  if(chips<mi.bet){mi.dres.innerHTML='';mi.dres.appendChild(resBox('lose','Не хватает звёзд'));return;}
+  var a=1+Math.floor(Math.random()*6),bb=1+Math.floor(Math.random()*6);
+  $id('mdice').innerHTML=diceCell(a)+'<span class="vs">VS</span>'+diceCell(bb);
+  mi.dres.innerHTML='';
+  if(a>bb){setChips(chips+mi.bet);mi.dres.appendChild(resBox('win','Ты больше ('+a+'>'+bb+') +'+mi.bet+' ⭐'));}
+  else if(a===bb){setChips(chips+Math.floor(mi.bet/2));mi.dres.appendChild(resBox('info','Ничья ('+a+'='+bb+') +'+Math.floor(mi.bet/2)+' ⭐'));}
+  else{setChips(chips-mi.bet);mi.dres.appendChild(resBox('lose','Бот больше ('+a+'<'+bb+') −'+mi.bet+' ⭐'));}
+}
+var MEM_ICONS=['#c2563b','#3baf5f','#3f84e8','#b04ee0'],MEM_SYM=[1,3,2,0];
+function miMem(){
+  var b=$id('mini-body');
+  var q=document.createElement('div');q.className='q';q.textContent='Найди 4 пары — выигрыш +400 ⭐.';
+  var g=document.createElement('div');g.className='mem';g.id='mmem';
+  var r=document.createElement('div');mi.mres=r;
+  b.appendChild(q);b.appendChild(g);b.appendChild(r);
+  var deck=[];for(var c=0;c<4;c++)for(var t=0;t<2;t++)deck.push(c);
+  for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}
+  mi.mdeck=deck;mi.mopen=[];mi.mfound=0;mi.mlock=false;mi.mfoundDeck=[];
+  renderMem();
+}
+function renderMem(){
+  var g=$id('mmem');g.innerHTML='';
+  for(var i=0;i<mi.mdeck.length;i++)(function(idx){
+    var openc=mi.mopen.indexOf(idx)>=0||mi.mfoundDeck.indexOf(idx)>=0;
+    var c=document.createElement('div');c.className='memcard'+(openc?'':' hidden');
+    if(mi.mfoundDeck.indexOf(idx)>=0){c.style.background='rgba(61,220,132,.16)';c.style.borderColor='rgba(61,220,132,.5)';}
+    if(openc){
+      var s=MEM_SYM[mi.mdeck[idx]];var ic=['red','green','blue','purple'][mi.mdeck[idx]];
+      c.innerHTML='<svg viewBox="0 0 24 24"><defs><linearGradient id="mc_'+idx+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd8ff"/></linearGradient></defs><path d="M12 2C7 8 4 12 4 15a8 8 0 0 0 16 0c0-3-3-7-8-13Z" fill="#e74c3c"/><circle cx="9" cy="15" r="1.6" fill="#7a1f16" opacity=".5"/></svg>';
+    }
+    c.onclick=function(){flipMem(idx);};g.appendChild(c);
+  })(i);
+}
+function flipMem(idx){
+  if(mi.mlock||mi.mopen.indexOf(idx)>=0||mi.mfoundDeck.indexOf(idx)>=0)return;
+  if(mi.mopen.length===2)mi.mopen=[];
+  mi.mopen.push(idx);renderMem();
+  if(mi.mopen.length===2){
+    mi.mlock=true;
+    var a=mi.mopen[0],bb=mi.mopen[1];
+    setTimeout(function(){
+      if(mi.mdeck[a]===mi.mdeck[bb]){mi.mfoundDeck=mi.mfoundDeck.concat([a,bb]);mi.mfound++;}
+      mi.mlock=false;mi.mopen=[];renderMem();
+      if(mi.mfound===4){setChips(chips+400);var r=mi.mres;r.innerHTML='';r.appendChild(resBox('win','Все пары найдены +400 ⭐'));}
+    },500);
+  }
+}
+function miReaction(){
+  var b=$id('mini-body');
+  var q=document.createElement('div');q.className='q';q.textContent='Жми, когда зелёное. Успеешь до 0.9с — +300 ⭐.';
+  var box=document.createElement('div');box.className='rx-box rx-wait';box.textContent='Готовься...';
+  var r=document.createElement('div');mi.rres=r;
+  b.appendChild(q);b.appendChild(box);b.appendChild(r);
+  mi.rxBox=box;setTimeout(rxGreen,700+Math.random()*1800);
+}
+function rxGreen(){
+  var box=mi.rxBox;box.className='rx-box rx-green';box.textContent='ЖМИ!';
+  var t0=Date.now();
+  box.onclick=function(){
+    var dt=Date.now()-t0;
+    box.onclick=null;box.className='rx-box rx-wait';box.textContent='Готово';
+    var r=mi.rres;r.innerHTML='';
+    if(dt<=900){setChips(chips+300);r.appendChild(resBox('win','За '+(dt/1000).toFixed(2)+'с → +300 ⭐'));}
+    else{r.appendChild(resBox('lose','За '+(dt/1000).toFixed(2)+'с — мимо'));}
+  };
+}
+var QUIZ2=[
+ ['Какой тип подарков в боте?',['NFT','Фото','Видео','Голос'],0],
+ ['Что ставит бот при частых подарках?',['Паузу','Штраф в чат','Бан навсегда','Ничего'],0],
+ ['Сколько длится пауза антифарма?',['несколько минут','вечно','1 секунда','год'],0],
+ ['Во что играют на звёздах?',['Казино','Шахматы','Гонки','Тетрис'],0],
+ ['Что вернётся при выигрыше казино?',['остаток с комиссией','всё x2','только NFT','ничего'],0],
+ ['Ставка в казино: от 100 до...',['300000','1000','1000000','99999'],0]
+];
+function miQuiz(){
+  var b=$id('mini-body');mi.qi=0;mi.qscore=0;
+  var q=document.createElement('div');q.className='q';q.textContent='Викторина: +150 ⭐ за верный ответ.';
+  var draw=document.createElement('div');mi.qdraw=draw;
+  b.appendChild(q);b.appendChild(draw);drawQuiz();
+}
+function drawQuiz(){
+  if(mi.qi>=QUIZ2.length){
+    var r=mi.qdraw;r.innerHTML='';
+    var d=resBox('win','Итог: +'+mi.qscore+' ⭐');r.appendChild(d);return;
+  }
+  var item=QUIZ2[mi.qi];mi.qdraw.innerHTML='';
+  var q=document.createElement('div');q.className='q';q.textContent=(mi.qi+1)+'. '+item[0];mi.qdraw.appendChild(q);
+  item[1].forEach(function(t,i){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=function(){if(i===item[2]){setChips(chips+150);mi.qscore+=150;}mi.qi++;drawQuiz();};
+    mi.qdraw.appendChild(b);
+  });
+}
+</script>
 </body>
 </html>
