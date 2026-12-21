@@ -27,6 +27,21 @@
     background:linear-gradient(135deg,#2f3a50,#1b2230);border:2px solid var(--line);overflow:hidden;
     font-weight:800;font-size:20px;color:var(--ac2)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:none}
+  .ltabs{display:flex;gap:8px;margin:4px 0 8px}
+  .ltabs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-weight:700;font-size:12px;cursor:pointer}
+  .ltabs button.on{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+  .lrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+  .lrow:last-child{border-bottom:0}
+  .lav{width:38px;height:38px;border-radius:50%;flex:0 0 38px;overflow:hidden;background:#2f3a50;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ac2);font-size:15px}
+  .lav img{width:100%;height:100%;object-fit:cover;display:block}
+  .lname{font-weight:700;font-size:13.5px;line-height:1.2}
+  .lsub{font-size:11px;color:var(--mut);margin-top:2px}
+  .lval{margin-left:auto;font-weight:800;font-size:13px;white-space:nowrap}
+  .rank{width:26px;text-align:center;font-weight:800;color:var(--mut);flex:0 0 26px}
+  .badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:999px;font-weight:700;margin-top:2px}
+  .badge.ok{background:rgba(61,220,132,.18);color:#7ef0b0}
+  .badge.rej{background:rgba(255,91,106,.16);color:#ff9aa5}
+  .badge.new{background:rgba(75,163,255,.18);color:var(--ac2)}
   h1{font-size:19px;font-weight:800;letter-spacing:.2px}
   .sub{font-size:12px;color:var(--mut);margin-top:2px}
   .chips{margin-left:auto;background:var(--card2);border:1px solid var(--line);border-radius:999px;
@@ -112,6 +127,7 @@
   <button id="nav-games"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="n2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc857"/><stop offset="1" stop-color="#e07b1a"/></linearGradient></defs><path d="M5 4h14c1.1 0 2 .9 2 2v5c0 1.1-.9 2-2 2H8v2.5c0 .8.7 1.5 1.5 1.5H17a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H9a5 5 0 0 1-5-5V6c0-1.1.9-2 1-2Z" fill="url(#n2)"/><circle cx="8.1" cy="12.5" r="1.4" fill="#10141c"/></svg>Игры</button>
   <button id="nav-quests"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="n3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be6ff"/><stop offset="1" stop-color="#2f8ef7"/></linearGradient></defs><path d="M9 3h6a3 3 0 0 1 3 3v14c0 .6-.6 1-1.1.8L12 19l-4.9 1.8c-.5.2-1.1-.2-1.1-.8V6a3 3 0 0 1 3-3Z" fill="url(#n3)"/><path d="M9.5 10h5M9.5 14h3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Задания</button>
   <button id="nav-advent"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="n4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be0c8"/><stop offset="1" stop-color="#2fbf71"/></linearGradient></defs><path d="M12 3l6.2 2.5v6.1c0 3.4-2.4 6.4-6.2 8-3.8-1.6-6.2-4.6-6.2-8V5.5L12 3Z" fill="url(#n4)"/><path d="M9.5 13h5l-.5 6h-4l-.5-6Z" fill="#fff" opacity=".92"/><circle cx="12" cy="9.6" r="1.3" fill="#ffe38a"/></svg>Адвент</button>
+  <button id="nav-top"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="n5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a020"/></linearGradient></defs><path d="M7 3.5h10v4a5 5 0 0 1-4 4.9V15h2.4v2.2H8.6V15H11v-2.6A5 5 0 0 1 7 7.5v-4Zm-2.5 1H6v3a2.6 2.6 0 0 1-1.5-2.3V4.5Zm12.5 0h1.5v.7A2.6 2.6 0 0 1 17 7.5v-3Z" fill="url(#n5)"/></svg>Топ</button>
 </nav>
 
 <section id="s-casino">
@@ -187,6 +203,18 @@
     <div id="ad-grid" class="adv"></div>
   </div>
 </section>
+
+<section id="s-top" style="display:none">
+  <div class="card">
+    <h2><svg viewBox="0 0 24 24"><defs><linearGradient id="l0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a020"/></linearGradient></defs><path d="M7 3.5h10v4a5 5 0 0 1-4 4.9V15h2.4v2.2H8.6V15H11v-2.6A5 5 0 0 1 7 7.5v-4Z" fill="url(#l0)"/></svg>Списки</h2>
+    <div class="ltabs">
+      <button id="lt-top" class="on" onclick="showList('top')">🏆 Топ</button>
+      <button id="lt-mem" onclick="showList('members')">👥 Участники</button>
+      <button id="lt-req" onclick="showList('requests')">💳 Запросы</button>
+    </div>
+    <div id="list-body" class="note" style="margin-top:10px">Загрузка…</div>
+  </div>
+</section>
 </div>
 
 <script>
@@ -194,42 +222,118 @@ var chips = parseInt(localStorage.getItem('kg_chips')||'1000',10);
 function $id(x){return document.getElementById(x);}
 function setChips(n){chips=Math.max(0,n);localStorage.setItem('kg_chips',String(chips));$id('chips').textContent=chips;}
 
-/* ============ АВАТАР ЮЗЕРА В ШАПКЕ ============ */
+/* ============ АВАТАР ЮЗЕРА В ШАПКЕ (любой юзер) ============ */
 (function(){
-  function getUser(){
-    try{
-      var W=window.Telegram&&window.Telegram.WebApp;
-      if(W&&W.initDataUnsafe&&W.initDataUnsafe.user)return W.initDataUnsafe.user;
-    }catch(e){}
-    try{
-      var q=new URLSearchParams(location.search);
-      if(q.get('user'))return JSON.parse(decodeURIComponent(q.get('user')));
-    }catch(e){}
-    return null;
+  function qp(k){try{return new URLSearchParams(location.search).get(k);}catch(e){return null;}}
+  var user=null;
+  try{
+    var W=window.Telegram&&window.Telegram.WebApp;
+    if(W&&W.initDataUnsafe&&W.initDataUnsafe.user)user=W.initDataUnsafe.user;
+  }catch(e){}
+  if(!user){try{if(qp('user'))user=JSON.parse(decodeURIComponent(qp('user')));}catch(e){}}
+  var uid=null;
+  if(user&&user.id)uid=user.id;
+  else if(qp('uid'))uid=parseInt(qp('uid'),10)||null;
+
+  function paint(name, photo){
+    var av=$id('avatar'),img=$id('avatarImg'),ltr=$id('avatarLetter');
+    if(name)$id('userName').textContent=name+' · Мини-апп бота';
+    if(photo){
+      img.onload=function(){img.style.display='block';ltr.style.display='none';};
+      img.onerror=function(){ltr.style.display='';};
+      img.src=photo;
+    }
+    ltr.textContent=((name||'👤').replace(/^@/,'').charAt(0)||'👤').toUpperCase();
+    av.style.display='flex';
   }
-  var user=getUser();
-  if(!user)return;
-  var name=user.first_name||user.last_name||'';
-  if(user.username){name=name?name+' (@'+user.username+')':'@'+user.username;}
-  if(name)$id('userName').textContent=name+' · Мини-апп бота';
-  var av=$id('avatar'),img=$id('avatarImg'),ltr=$id('avatarLetter');
-  if(user.photo_url){
-    img.onload=function(){img.style.display='block';ltr.style.display='none';};
-    img.onerror=function(){ltr.style.display='';};
-    img.src=user.photo_url;
+  var nm='', photo=null;
+  if(user){
+    nm=user.first_name||user.last_name||'';
+    if(user.username)nm=nm?nm+' (@'+user.username+')':'@'+user.username;
+    photo=user.photo_url||null;
   }
-  ltr.textContent=(user.first_name||'👤').charAt(0);
-  av.style.display='flex';
+  if(user&&photo){paint(nm, photo);return;}
+  if(uid){
+    fetch('lists.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        var f=(j.members||[]).filter(function(x){return String(x.id)===String(uid);})[0];
+        if(f){paint(user?undefined:f.name, f.avatar||null);}
+        else if(!user){paint(null, null);}
+      }).catch(function(){if(!user)paint(null,null);});
+  } else if(!user){
+    paint(null, null);
+  }
 })();
 
 function show(sec,btn){
-  ['s-casino','s-games','s-quests','s-advent'].forEach(function(s){$id(s).style.display=(s===sec)?'':'none';});
-  ['nav-casino','nav-games','nav-quests','nav-advent'].forEach(function(b){$id(b).className=(b===btn)?'on':'';});
+  ['s-casino','s-games','s-quests','s-advent','s-top'].forEach(function(s){$id(s).style.display=(s===sec)?'':'none';});
+  ['nav-casino','nav-games','nav-quests','nav-advent','nav-top'].forEach(function(b){$id(b).className=(b===btn)?'on':'';});
 }
 $id('nav-casino').onclick=function(){show('s-casino','nav-casino');};
 $id('nav-games').onclick=function(){show('s-games','nav-games');};
 $id('nav-quests').onclick=function(){show('s-quests','nav-quests');};
 $id('nav-advent').onclick=function(){show('s-advent','nav-advent');renderAdvent();};
+
+/* ============ СПИСКИ: ТОП / УЧАСТНИКИ / ЗАПРОСЫ ============ */
+var LISTS=null, LISTS_ERR=0, LISTS_KIND='top';
+var LK={top:'lt-top',members:'lt-mem',requests:'lt-req'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmtStars(n){try{return (n||0).toLocaleString('ru-RU');}catch(e){return String(n||0);}}
+function loadLists(cb){
+  if(LISTS){cb&&cb();return;}
+  fetch('lists.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){return r.json();}).then(function(j){LISTS=j;cb&&cb();})
+    .catch(function(){LISTS_ERR=1;cb&&cb();});
+}
+function lAvatar(u){
+  if(u&&u.avatar)return '<div class="lav"><img src="'+u.avatar+'" alt=""></div>';
+  var s=String((u&&u.name)||'?').replace(/^@/,'');
+  return '<div class="lav">'+esc((s.charAt(0)||'?').toUpperCase())+'</div>';
+}
+function renderList(){
+  var box=$id('list-body');
+  if(LISTS_ERR){box.innerHTML='Не удалось загрузить списки 🙁';return;}
+  if(!LISTS){box.innerHTML='Загрузка…';return;}
+  var h='',arr=[],i,u;
+  if(LISTS_KIND==='top'){
+    arr=LISTS.top||[];
+    for(i=0;i<arr.length;i++){
+      u=arr[i];
+      var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':('#'+(i+1));
+      h+='<div class="lrow"><div class="rank">'+medal+'</div>'+lAvatar(u)+
+         '<div><div class="lname">'+esc(u.name)+(u.owner?' 👑':'')+'</div><div class="lsub">побед: '+(u.wins||0)+'</div></div>'+
+         '<div class="lval">⭐ '+fmtStars(u.stars)+'</div></div>';
+    }
+  } else if(LISTS_KIND==='members'){
+    arr=LISTS.members||[];
+    for(i=0;i<arr.length;i++){
+      u=arr[i];
+      h+='<div class="lrow">'+lAvatar(u)+
+         '<div><div class="lname">'+esc(u.name)+(u.owner?' 👑':'')+'</div><div class="lsub">id '+u.id+'</div></div>'+
+         '<div class="lval">⭐ '+fmtStars(u.stars)+'</div></div>';
+    }
+  } else {
+    arr=LISTS.requests||[];
+    for(i=0;i<arr.length;i++){
+      var r=arr[i];
+      var b=r.status==='done'?'<span class="badge ok">✅ выдано</span>':r.status==='rejected'?'<span class="badge rej">❌ отклонено</span>':'<span class="badge new">⏳ в ожидании</span>';
+      var d=r.ts?new Date(r.ts*1000).toLocaleDateString('ru-RU'):'';
+      h+='<div class="lrow">'+lAvatar(r)+
+         '<div><div class="lname">'+esc(r.name)+'</div><div class="lsub">'+d+'</div></div>'+
+         '<div class="lval" style="text-align:right">'+(r.amount>0?('⭐ '+fmtStars(r.amount)+'<br>'):'')+b+'</div></div>';
+    }
+    if(!arr.length)h='<div class="note" style="margin-top:0">Запросов пока нет</div>';
+  }
+  box.innerHTML=h;
+}
+function showList(kind){
+  LISTS_KIND=kind;
+  ['lt-top','lt-mem','lt-req'].forEach(function(id){$id(id).className=(id===LK[kind])?'on':'';});
+  renderList();
+  loadLists(renderList);
+}
+$id('nav-top').onclick=function(){show('s-top','nav-top');showList(LISTS_KIND);};
 
 /* ============ АДВЕНТ-КАЛЕНДАРЬ ============ */
 var ADVENT_REWARDS=[500,300,800,400,1000,250,350,600,900,300,700,500,1200,400,350,800,600,300,1000,500,250,900,700,1500];
