@@ -107,6 +107,8 @@
   .adcell.open{background:linear-gradient(135deg,#2fbf71,var(--card2));border-color:transparent}
   .adcell.soon{opacity:.45;cursor:default}
   .adcell.today{border-color:var(--ac);box-shadow:0 0 0 2px rgba(90,111,240,.35)}
+  .adcell.missed{background:#2a1a1f;border-color:#7f2b3a}
+  .adcell.missed .rew{color:#ffb3b3}
   .adhead{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
   .adhead .adprog{font-size:11px;color:var(--mut)}
 </style>
@@ -195,12 +197,13 @@
 <section id="s-advent" style="display:none">
   <div class="card">
     <h2><svg viewBox="0 0 24 24"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be0c8"/><stop offset="1" stop-color="#2fbf71"/></linearGradient></defs><path d="M12 3l6.2 2.5v6.1c0 3.4-2.4 6.4-6.2 8-3.8-1.6-6.2-4.6-6.2-8V5.5L12 3Z" fill="url(#a1)"/><path d="M9.5 13h5l-.5 6h-4l-.5-6Z" fill="#fff" opacity=".92"/><circle cx="12" cy="9.6" r="1.3" fill="#ffe38a"/></svg>Адвент-календарь</h2>
-    <div class="note" style="margin-top:0">Каждый день декабря открывай новую ячейку и забирай звёзды 🎁<br>Пропущенные дни тоже можно открыть!</div>
+    <div class="note" style="margin-top:0">Каждый день декабря открывай ячейку и забирай звёзды 🎁<br>Пропущенный день закрыт — его можно открыть за <b id="ad-price-note">100</b> ⭐</div>
     <div class="adhead">
       <div class="note" style="margin-top:0"><span id="ad-date"></span></div>
       <div class="adprog" id="ad-prog"></div>
     </div>
     <div id="ad-grid" class="adv"></div>
+    <div id="ad-msg" class="note" style="margin-top:10px"></div>
   </div>
 </section>
 
@@ -370,24 +373,33 @@ function adventLimit(){
   if(day<1)return 0;
   return Math.min(24,day);
 }
+var ADVENT_MISS_PRICE=100;   /* цена открытия пропущенного дня, ⭐ */
+function adventMsg(t,bad){
+  var el=$id('ad-msg');if(!el)return;
+  el.textContent=t||'';el.style.color=bad?'#ff9e9e':'';
+}
 function renderAdvent(){
   var st=adventState(),limit=adventLimit();
   var now=new Date();
   var dateTxt=(now.getMonth()===11)?('Сегодня '+(now.getDate()<10?'0':'')+now.getDate()+' декабря'):'Привет, это адвент декабря!';
   $id('ad-date').textContent=dateTxt;
+  if($id('ad-price-note'))$id('ad-price-note').textContent=ADVENT_MISS_PRICE;
   var opened=Object.keys(st).filter(function(k){return st[k]>0;}).length;
   $id('ad-prog').textContent='Открыто: '+opened+' / '+Math.min(limit,24);
   var g=$id('ad-grid');g.innerHTML='';
   for(var day=1;day<=24;day++){
     var cell=document.createElement('div');cell.className='adcell';
-    var num=document.createElement('div');num.className='num';num.textContent=day;
     if(st[day]!==undefined){
       cell.className+=' open';
       cell.innerHTML='<div class="gift">🎁</div><div class="num">'+day+'</div><div class="rew">+'+st[day]+' ⭐</div>';
-    }else if(day<=limit){
-      if(day===limit)cell.className+=' today';
+    }else if(day===limit){
+      cell.className+=' today';
       cell.innerHTML='<div class="gift">🎄</div><div class="num">'+day+'</div><div class="rew">открыть</div>';
       cell.onclick=(function(d){return function(){openAdvent(d);};})(day);
+    }else if(day<limit){
+      cell.className+=' missed';
+      cell.innerHTML='<div class="gift">🔒</div><div class="num">'+day+'</div><div class="rew">за '+ADVENT_MISS_PRICE+' ⭐</div>';
+      cell.onclick=(function(d){return function(){buyAdvent(d);};})(day);
     }else{
       cell.className+=' soon';
       cell.innerHTML='<div class="gift">🔒</div><div class="num">'+day+'</div><div class="rew">закрыто</div>';
@@ -397,12 +409,27 @@ function renderAdvent(){
 }
 function openAdvent(day){
   var st=adventState();
-  if(st[day]!==undefined||day>adventLimit()){return;}
+  if(st[day]!==undefined||day!==adventLimit()){return;}   /* бесплатно — только сегодняшний день */
   var reward=ADVENT_REWARDS[day-1];
   st[day]=reward;
   localStorage.setItem('kg_advent',JSON.stringify(st));
   setChips(chips+reward);
   renderAdvent();
+  adventMsg('День '+day+' открыт: +'+reward+' ⭐');
+}
+function buyAdvent(day){
+  var st=adventState();
+  if(st[day]!==undefined||day>=adventLimit()){return;}
+  if(chips<ADVENT_MISS_PRICE){
+    adventMsg('Не хватает '+(ADVENT_MISS_PRICE-chips)+' ⭐ — пропущенный день стоит '+ADVENT_MISS_PRICE+' ⭐',true);
+    return;
+  }
+  var reward=ADVENT_REWARDS[day-1]||0;
+  st[day]=reward;
+  localStorage.setItem('kg_advent',JSON.stringify(st));
+  setChips(chips-ADVENT_MISS_PRICE+reward);
+  renderAdvent();
+  adventMsg('День '+day+' открыт: −'+ADVENT_MISS_PRICE+' ⭐, +'+reward+' ⭐ (итого '+(reward-ADVENT_MISS_PRICE>=0?'+':'')+(reward-ADVENT_MISS_PRICE)+' ⭐)');
 }
 
 function resBox(cls,msg){var d=document.createElement('div');d.className='result '+cls;d.textContent=msg;return d;}
