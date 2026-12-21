@@ -207,6 +207,7 @@
 <section id="s-top" style="display:none">
   <div class="card">
     <h2><svg viewBox="0 0 24 24"><defs><linearGradient id="l0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a020"/></linearGradient></defs><path d="M7 3.5h10v4a5 5 0 0 1-4 4.9V15h2.4v2.2H8.6V15H11v-2.6A5 5 0 0 1 7 7.5v-4Z" fill="url(#l0)"/></svg>Списки</h2>
+    <div class="note" style="margin-top:0">🔄 Обновляется автоматически · <span id="list-upd"></span></div>
     <div class="ltabs">
       <button id="lt-top" class="on" onclick="showList('top')">🏆 Топ</button>
       <button id="lt-mem" onclick="showList('members')">👥 Участники</button>
@@ -220,6 +221,19 @@
 <script>
 var chips = parseInt(localStorage.getItem('kg_chips')||'1000',10);
 function $id(x){return document.getElementById(x);}
+var LISTS_API='https://work-1-gykbdzzjbogpkrgi.prod-runtime.all-hands.dev/api/lists';
+/* Свежие списки: сначала динамический /api/lists (node-сервер), иначе статический lists.json */
+function getListsData(ok,fail){
+  fetch(LISTS_API+'?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(j){ok(j);})
+    .catch(function(){
+      fetch('lists.json?t='+Date.now(),{cache:'no-store'})
+        .then(function(r){return r.json();})
+        .then(function(j){if(j&&j.api)LISTS_API=j.api;ok(j);})
+        .catch(function(){fail&&fail();});
+    });
+}
 function setChips(n){chips=Math.max(0,n);localStorage.setItem('kg_chips',String(chips));$id('chips').textContent=chips;}
 
 /* ============ АВАТАР ЮЗЕРА В ШАПКЕ (любой юзер) ============ */
@@ -254,13 +268,11 @@ function setChips(n){chips=Math.max(0,n);localStorage.setItem('kg_chips',String(
   }
   if(user&&photo){paint(nm, photo);return;}
   if(uid){
-    fetch('lists.json?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){return r.json();})
-      .then(function(j){
+    getListsData(function(j){
         var f=(j.members||[]).filter(function(x){return String(x.id)===String(uid);})[0];
         if(f){paint(user?undefined:f.name, f.avatar||null);}
         else if(!user){paint(null, null);}
-      }).catch(function(){if(!user)paint(null,null);});
+      }, function(){if(!user)paint(null,null);});
   } else if(!user){
     paint(null, null);
   }
@@ -280,11 +292,10 @@ var LISTS=null, LISTS_ERR=0, LISTS_KIND='top';
 var LK={top:'lt-top',members:'lt-mem',requests:'lt-req'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fmtStars(n){try{return (n||0).toLocaleString('ru-RU');}catch(e){return String(n||0);}}
-function loadLists(cb){
-  if(LISTS){cb&&cb();return;}
-  fetch('lists.json?t='+Date.now(),{cache:'no-store'})
-    .then(function(r){return r.json();}).then(function(j){LISTS=j;cb&&cb();})
-    .catch(function(){LISTS_ERR=1;cb&&cb();});
+function loadLists(cb,force){
+  if(LISTS && !force){cb&&cb();return;}
+  getListsData(function(j){LISTS=j;LISTS_ERR=0;cb&&cb();},
+               function(){LISTS_ERR=1;cb&&cb();});
 }
 function lAvatar(u){
   if(u&&u.avatar)return '<div class="lav"><img src="'+u.avatar+'" alt=""></div>';
@@ -295,6 +306,8 @@ function renderList(){
   var box=$id('list-body');
   if(LISTS_ERR){box.innerHTML='Не удалось загрузить списки 🙁';return;}
   if(!LISTS){box.innerHTML='Загрузка…';return;}
+  var upd=$id('list-upd');
+  if(upd&&LISTS.updated){try{upd.textContent=new Date(LISTS.updated*1000).toLocaleTimeString('ru-RU');}catch(e){}}
   var h='',arr=[],i,u;
   if(LISTS_KIND==='top'){
     arr=LISTS.top||[];
@@ -331,7 +344,10 @@ function showList(kind){
   LISTS_KIND=kind;
   ['lt-top','lt-mem','lt-req'].forEach(function(id){$id(id).className=(id===LK[kind])?'on':'';});
   renderList();
-  loadLists(renderList);
+  loadLists(renderList,true);
+  if(!window.__listsTimer)window.__listsTimer=setInterval(function(){
+    if($id('s-top')&&$id('s-top').style.display!=='none')loadLists(renderList,true);
+  },30000);
 }
 $id('nav-top').onclick=function(){show('s-top','nav-top');showList(LISTS_KIND);};
 
