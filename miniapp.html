@@ -202,6 +202,7 @@
       <div class="note" style="margin-top:0"><span id="ad-date"></span></div>
       <div class="adprog" id="ad-prog"></div>
     </div>
+    <div class="note" id="ad-bal" style="margin-top:6px"></div>
     <div id="ad-grid" class="adv"></div>
     <div id="ad-msg" class="note" style="margin-top:10px"></div>
   </div>
@@ -215,6 +216,10 @@
       <button id="lt-top" class="on" onclick="showList('top')">🏆 Топ</button>
       <button id="lt-mem" onclick="showList('members')">👥 Участники</button>
       <button id="lt-req" onclick="showList('requests')">💳 Запросы</button>
+    </div>
+    <div class="ltabs" id="topsort" style="display:none">
+      <button id="ts-wins" onclick="setTopSort('wins')">🏆 По победам</button>
+      <button id="ts-stars" onclick="setTopSort('stars')">⭐ По звёздам</button>
     </div>
     <div id="list-body" class="note" style="margin-top:10px">Загрузка…</div>
   </div>
@@ -257,6 +262,7 @@ function setChips(n){chips=Math.max(0,n);localStorage.setItem('kg_chips',String(
   var uid=null;
   if(user&&user.id)uid=user.id;
   else if(qp('uid'))uid=parseInt(qp('uid'),10)||null;
+  window.KG_UID=uid||null;
 
   function paint(name, photo){
     var av=$id('avatar'),img=$id('avatarImg'),ltr=$id('avatarLetter');
@@ -297,7 +303,8 @@ $id('nav-quests').onclick=function(){show('s-quests','nav-quests');};
 $id('nav-advent').onclick=function(){show('s-advent','nav-advent');renderAdvent();};
 
 /* ============ СПИСКИ: ТОП / УЧАСТНИКИ / ЗАПРОСЫ ============ */
-var LISTS=null, LISTS_ERR=0, LISTS_KIND='top';
+var LISTS=null, LISTS_ERR=0, LISTS_KIND='top', TOP_SORT='wins';
+function setTopSort(k){TOP_SORT=k;renderList();}
 var LK={top:'lt-top',members:'lt-mem',requests:'lt-req'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fmtStars(n){try{return (n||0).toLocaleString('ru-RU');}catch(e){return String(n||0);}}
@@ -318,8 +325,15 @@ function renderList(){
   var upd=$id('list-upd');
   if(upd&&LISTS.updated){try{upd.textContent=new Date(LISTS.updated*1000).toLocaleTimeString('ru-RU');}catch(e){}}
   var h='',arr=[],i,u;
+  var ts=$id('topsort');
+  if(ts)ts.style.display=(LISTS_KIND==='top')?'':'none';
   if(LISTS_KIND==='top'){
-    arr=LISTS.top||[];
+    if($id('ts-wins'))$id('ts-wins').className=(TOP_SORT==='wins')?'on':'';
+    if($id('ts-stars'))$id('ts-stars').className=(TOP_SORT==='stars')?'on':'';
+    var src=(LISTS.members&&LISTS.members.length?LISTS.members:(LISTS.top||[])).slice();
+    if(TOP_SORT==='wins')src.sort(function(a,b){return (b.wins||0)-(a.wins||0)||(b.stars||0)-(a.stars||0);});
+    else src.sort(function(a,b){return (b.stars||0)-(a.stars||0);});
+    arr=src.slice(0,10);
     for(i=0;i<arr.length;i++){
       u=arr[i];
       var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':('#'+(i+1));
@@ -362,6 +376,9 @@ $id('nav-top').onclick=function(){show('s-top','nav-top');showList(LISTS_KIND);}
 
 /* ============ АДВЕНТ-КАЛЕНДАРЬ ============ */
 var ADVENT_REWARDS=[500,300,800,400,1000,250,350,600,900,300,700,500,1200,400,350,800,600,300,1000,500,250,900,700,1500];
+var ADVENT_MISS_PRICE=100;   /* цена пропущенного дня, ⭐ (на сервере бота — столько же) */
+var BOT_API='https://work-1-gykbdzzjbogpkrgi.prod-runtime.all-hands.dev';
+var ADVENT_REMOTE=false, ADVENT_BAL=0, ADVENT_TODAY=0, ADVENT_OPENED={};
 function adventState(){try{return JSON.parse(localStorage.getItem('kg_advent')||'{}');}catch(e){return{};}}
 function adventLimit(){
   var now=new Date(),m=now.getMonth();
@@ -373,17 +390,37 @@ function adventLimit(){
   if(day<1)return 0;
   return Math.min(24,day);
 }
-var ADVENT_MISS_PRICE=100;   /* цена открытия пропущенного дня, ⭐ */
 function adventMsg(t,bad){
   var el=$id('ad-msg');if(!el)return;
   el.textContent=t||'';el.style.color=bad?'#ff9e9e':'';
 }
+function adventUid(){var u=window.KG_UID;return (u&&parseInt(u,10))||null;}
+function adventSync(cb){
+  var uid=adventUid();
+  if(!uid){ADVENT_REMOTE=false;cb&&cb();return;}
+  fetch(BOT_API+'/api/advent?uid='+uid+'&t='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(j){
+      if(!j||!j.ok)throw 0;
+      ADVENT_REMOTE=true;ADVENT_BAL=j.balance|0;ADVENT_TODAY=j.today|0;ADVENT_OPENED=j.opened||{};
+      cb&&cb();
+    })
+    .catch(function(){ADVENT_REMOTE=false;cb&&cb();});
+}
 function renderAdvent(){
-  var st=adventState(),limit=adventLimit();
+  if(!adventUid()){ADVENT_REMOTE=false;renderAdventNow();return;}
+  adventSync(renderAdventNow);
+}
+function renderAdventNow(){
+  var remote=ADVENT_REMOTE;
+  var st=remote?ADVENT_OPENED:adventState();
+  var limit=remote?ADVENT_TODAY:adventLimit();
   var now=new Date();
   var dateTxt=(now.getMonth()===11)?('Сегодня '+(now.getDate()<10?'0':'')+now.getDate()+' декабря'):'Привет, это адвент декабря!';
   $id('ad-date').textContent=dateTxt;
   if($id('ad-price-note'))$id('ad-price-note').textContent=ADVENT_MISS_PRICE;
+  var bal=$id('ad-bal');
+  if(bal)bal.textContent=remote?('⭐ Баланс в боте: '+String(ADVENT_BAL).replace(/\B(?=(\d{3})+(?!\d))/g,' ')):'';
   var opened=Object.keys(st).filter(function(k){return st[k]>0;}).length;
   $id('ad-prog').textContent='Открыто: '+opened+' / '+Math.min(limit,24);
   var g=$id('ad-grid');g.innerHTML='';
@@ -395,11 +432,11 @@ function renderAdvent(){
     }else if(day===limit){
       cell.className+=' today';
       cell.innerHTML='<div class="gift">🎄</div><div class="num">'+day+'</div><div class="rew">открыть</div>';
-      cell.onclick=(function(d){return function(){openAdvent(d);};})(day);
+      cell.onclick=(function(d){return function(){adventOpen(d);};})(day);
     }else if(day<limit){
       cell.className+=' missed';
       cell.innerHTML='<div class="gift">🔒</div><div class="num">'+day+'</div><div class="rew">за '+ADVENT_MISS_PRICE+' ⭐</div>';
-      cell.onclick=(function(d){return function(){buyAdvent(d);};})(day);
+      cell.onclick=(function(d){return function(){adventOpen(d);};})(day);
     }else{
       cell.className+=' soon';
       cell.innerHTML='<div class="gift">🔒</div><div class="num">'+day+'</div><div class="rew">закрыто</div>';
@@ -407,29 +444,41 @@ function renderAdvent(){
     g.appendChild(cell);
   }
 }
-function openAdvent(day){
-  var st=adventState();
-  if(st[day]!==undefined||day!==adventLimit()){return;}   /* бесплатно — только сегодняшний день */
-  var reward=ADVENT_REWARDS[day-1];
-  st[day]=reward;
-  localStorage.setItem('kg_advent',JSON.stringify(st));
-  setChips(chips+reward);
-  renderAdvent();
-  adventMsg('День '+day+' открыт: +'+reward+' ⭐');
+function adventOpen(day){
+  var uid=adventUid();
+  if(!(ADVENT_REMOTE&&uid)){adventOpenLocal(day);return;}
+  adventMsg('Открываю…');
+  fetch(BOT_API+'/api/advent/open',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({uid:uid,day:day})})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(!j||!j.ok){
+        var e=(j&&j.error)||'?';
+        if(e==='no_money')adventMsg('Не хватает '+(j.need||ADVENT_MISS_PRICE)+' ⭐ на балансе бота — пропущенный день стоит '+ADVENT_MISS_PRICE+' ⭐',true);
+        else if(e==='already'){adventSync(renderAdventNow);adventMsg('Этот день уже открыт',true);}
+        else if(e==='future')adventMsg('Этот день ещё не наступил',true);
+        else if(e==='no_advent')adventMsg('Адвент идёт только в декабре',true);
+        else adventMsg('Ошибка: '+e,true);
+        return;
+      }
+      ADVENT_BAL=j.balance|0;ADVENT_OPENED=j.opened||{};ADVENT_TODAY=j.today|0;
+      renderAdventNow();
+      if(j.price>0)adventMsg('День '+day+' открыт: −'+j.price+' ⭐, +'+j.reward+' ⭐ (итого '+(j.reward-j.price>=0?'+':'')+(j.reward-j.price)+' ⭐)');
+      else adventMsg('День '+day+' открыт: +'+j.reward+' ⭐ на баланс бота');
+    })
+    .catch(function(){ADVENT_REMOTE=false;renderAdventNow();adventOpenLocal(day);});
 }
-function buyAdvent(day){
-  var st=adventState();
-  if(st[day]!==undefined||day>=adventLimit()){return;}
-  if(chips<ADVENT_MISS_PRICE){
-    adventMsg('Не хватает '+(ADVENT_MISS_PRICE-chips)+' ⭐ — пропущенный день стоит '+ADVENT_MISS_PRICE+' ⭐',true);
-    return;
-  }
+function adventOpenLocal(day){
+  var st=adventState(),limit=adventLimit();
+  if(st[day]!==undefined||day>limit||limit===0)return;
+  var price=(day===limit)?0:ADVENT_MISS_PRICE;
+  if(chips<price){adventMsg('Не хватает '+(price-chips)+' ⭐ — пропущенный день стоит '+ADVENT_MISS_PRICE+' ⭐',true);return;}
   var reward=ADVENT_REWARDS[day-1]||0;
-  st[day]=reward;
-  localStorage.setItem('kg_advent',JSON.stringify(st));
-  setChips(chips-ADVENT_MISS_PRICE+reward);
-  renderAdvent();
-  adventMsg('День '+day+' открыт: −'+ADVENT_MISS_PRICE+' ⭐, +'+reward+' ⭐ (итого '+(reward-ADVENT_MISS_PRICE>=0?'+':'')+(reward-ADVENT_MISS_PRICE)+' ⭐)');
+  st[day]=reward;localStorage.setItem('kg_advent',JSON.stringify(st));
+  setChips(chips-price+reward);
+  renderAdventNow();
+  if(price)adventMsg('День '+day+' открыт: −'+price+' ⭐, +'+reward+' ⭐ (итого '+(reward-price>=0?'+':'')+(reward-price)+' ⭐)');
+  else adventMsg('День '+day+' открыт: +'+reward+' ⭐');
 }
 
 function resBox(cls,msg){var d=document.createElement('div');d.className='result '+cls;d.textContent=msg;return d;}

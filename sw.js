@@ -1,4 +1,4 @@
-const CACHE = 'oldandroid-v17';
+const CACHE = 'oldandroid-v18';
 const ASSETS = [
   './',
   'index.html',
