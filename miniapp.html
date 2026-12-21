@@ -23,6 +23,10 @@
   .logo{width:52px;height:52px;border-radius:16px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(135deg,#3b82f6,#9333ea);box-shadow:0 6px 18px rgba(99,120,255,.35)}
   .logo svg{width:30px;height:30px}
+  .avatar{width:46px;height:46px;border-radius:50%;flex:0 0 46px;display:none;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#2f3a50,#1b2230);border:2px solid var(--line);overflow:hidden;
+    font-weight:800;font-size:20px;color:var(--ac2)}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:none}
   h1{font-size:19px;font-weight:800;letter-spacing:.2px}
   .sub{font-size:12px;color:var(--mut);margin-top:2px}
   .chips{margin-left:auto;background:var(--card2);border:1px solid var(--line);border-radius:999px;
@@ -95,10 +99,8 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="logo">
-    <svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd3ff"/></linearGradient></defs><path d="M4 8.4c0-.7.5-1.2 1.2-1.2h13.6c.7 0 1.2.5 1.2 1.2V11H4V8.4Z" fill="url(#lg)"/><path d="M4 13h16v5.1c0 1-.8 1.8-1.8 1.8H5.8c-1 0-1.8-.8-1.8-1.8V13Z" fill="url(#lg)" opacity=".85"/><path d="M2 8.6C4.2 6.5 7.6 5.7 12 8.1c4.4-2.4 7.8-1.6 10 .5-.5 2-2 3.1-4.4 3H6.4C4 11.6 2.5 10.5 2 8.6Z" fill="url(#lg)" opacity=".7"/></svg>
-  </div>
-  <div><h1>KlifGram Games</h1><div class="sub">Мини-апп бота · играй и выигрывай звёзды</div></div>
+  <div class="avatar" id="avatar"><img id="avatarImg" alt=""><span id="avatarLetter"></span></div>
+  <div><h1>KlifGram Games</h1><div class="sub" id="userName">Мини-апп бота · играй и выигрывай звёзды</div></div>
   <div class="chips">
     <svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe38a"/><stop offset="1" stop-color="#ffb430"/></linearGradient></defs><path d="M12 2l2.6 5.3 5.9.8-4.3 4.1 1 5.9L12 15.1l-5.2 3 1-5.9-4.3-4.1 5.9-.8L12 2Z" fill="url(#sg2)"/></svg>
     <span id="chips">1000</span>
@@ -191,6 +193,34 @@
 var chips = parseInt(localStorage.getItem('kg_chips')||'1000',10);
 function $id(x){return document.getElementById(x);}
 function setChips(n){chips=Math.max(0,n);localStorage.setItem('kg_chips',String(chips));$id('chips').textContent=chips;}
+
+/* ============ АВАТАР ЮЗЕРА В ШАПКЕ ============ */
+(function(){
+  function getUser(){
+    try{
+      var W=window.Telegram&&window.Telegram.WebApp;
+      if(W&&W.initDataUnsafe&&W.initDataUnsafe.user)return W.initDataUnsafe.user;
+    }catch(e){}
+    try{
+      var q=new URLSearchParams(location.search);
+      if(q.get('user'))return JSON.parse(decodeURIComponent(q.get('user')));
+    }catch(e){}
+    return null;
+  }
+  var user=getUser();
+  if(!user)return;
+  var name=user.first_name||user.last_name||'';
+  if(user.username){name=name?name+' (@'+user.username+')':'@'+user.username;}
+  if(name)$id('userName').textContent=name+' · Мини-апп бота';
+  var av=$id('avatar'),img=$id('avatarImg'),ltr=$id('avatarLetter');
+  if(user.photo_url){
+    img.onload=function(){img.style.display='block';ltr.style.display='none';};
+    img.onerror=function(){ltr.style.display='';};
+    img.src=user.photo_url;
+  }
+  ltr.textContent=(user.first_name||'👤').charAt(0);
+  av.style.display='flex';
+})();
 
 function show(sec,btn){
   ['s-casino','s-games','s-quests','s-advent'].forEach(function(s){$id(s).style.display=(s===sec)?'':'none';});
