@@ -221,18 +221,24 @@
 <script>
 var chips = parseInt(localStorage.getItem('kg_chips')||'1000',10);
 function $id(x){return document.getElementById(x);}
-var LISTS_API='https://work-1-gykbdzzjbogpkrgi.prod-runtime.all-hands.dev/api/lists';
-/* Свежие списки: сначала динамический /api/lists (node-сервер), иначе статический lists.json */
+var LISTS_SOURCES=['/api/lists','https://work-1-gykbdzzjbogpkrgi.prod-runtime.all-hands.dev/api/lists'];
+/* Свежие списки: /api/lists (CF Worker / node-сервер), иначе статический lists.json */
 function getListsData(ok,fail){
-  fetch(LISTS_API+'?t='+Date.now(),{cache:'no-store'})
-    .then(function(r){if(!r.ok)throw 0;return r.json();})
-    .then(function(j){ok(j);})
-    .catch(function(){
-      fetch('lists.json?t='+Date.now(),{cache:'no-store'})
-        .then(function(r){return r.json();})
-        .then(function(j){if(j&&j.api)LISTS_API=j.api;ok(j);})
-        .catch(function(){fail&&fail();});
-    });
+  var i=0;
+  function next(){
+    if(i<LISTS_SOURCES.length){
+      fetch(LISTS_SOURCES[i++]+'?t='+Date.now(),{cache:'no-store'})
+        .then(function(r){if(!r.ok)throw 0;return r.json();})
+        .then(function(j){ok(j);})
+        .catch(next);
+      return;
+    }
+    fetch('lists.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.json();})
+      .then(function(j){if(j&&j.api)LISTS_SOURCES.push(j.api);ok(j);})
+      .catch(function(){fail&&fail();});
+  }
+  next();
 }
 function setChips(n){chips=Math.max(0,n);localStorage.setItem('kg_chips',String(chips));$id('chips').textContent=chips;}
 
